@@ -1,0 +1,21 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"></head>
+<body><main><nav id="workspaces" aria-label="Workspaces"></nav><div id="title"></div><aside><span id="network" title="Network"></span><button id="volume" title="Scroll: volume; click: mute"></button><span id="layout"></span><time id="clock"></time></aside></main>
+<script type="module">
+import * as zebar from './zebar.bundle.mjs';
+const $=id=>document.getElementById(id);
+const providers=zebar.createProviderGroup({glazewm:{type:'glazewm'},network:{type:'network'},audio:{type:'audio'},keyboard:{type:'keyboard',refreshInterval:500}});
+for(let n=1;n<=5;n++){const b=document.createElement('button');b.textContent=n;b.dataset.workspace=n;b.onclick=()=>providers.outputMap.glazewm?.runCommand(`focus --workspace ${n}`);$('workspaces').append(b);}
+function render(){const o=providers.outputMap,g=o.glazewm;
+ for(const b of $('workspaces').children){const w=g?.allWorkspaces?.find(w=>w.name===b.dataset.workspace);b.classList.toggle('active',!!w?.hasFocus);b.classList.toggle('occupied',!!w?.children?.length);}
+ const title=g?.focusedContainer?.title||'';$('title').textContent=title;$('title').title=title;
+ const iface=o.network?.defaultInterface;$('network').textContent=iface?(iface.type==='wifi'?'Wi-Fi':'NET'):'OFF';$('network').title=iface?.friendlyName||iface?.name||'No network';
+ const a=o.audio?.defaultPlaybackDevice;$('volume').textContent=a?(a.isMuted?'MUTE':`${Math.round(a.volume)}%`):'—';
+ $('layout').textContent=(o.keyboard?.layout||'').split('-')[0].toUpperCase();
+}
+$('volume').onwheel=e=>{e.preventDefault();const a=providers.outputMap.audio,d=a?.defaultPlaybackDevice;if(d)a.setVolume(Math.max(0,Math.min(100,d.volume+(e.deltaY<0?2:-2))));};
+$('volume').onclick=()=>{const a=providers.outputMap.audio,d=a?.defaultPlaybackDevice;if(d&&a.setMute)a.setMute(!d.isMuted);};
+function clock(){const now=new Date();$('clock').textContent=now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'});$('clock').title=now.toLocaleDateString();}
+providers.onOutput(render);render();clock();setInterval(clock,1000);
+window.addEventListener('error',e=>{$('title').textContent='Bar error: '+e.message;});
+</script></body></html>

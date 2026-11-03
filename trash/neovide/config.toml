@@ -1,0 +1,6 @@
+wsl = true
+neovim-bin = "/home/kovs/.nix-profile/bin/nvim"
+
+[font]
+normal = ["CaskaydiaMono Nerd Font"]
+size = 20.0

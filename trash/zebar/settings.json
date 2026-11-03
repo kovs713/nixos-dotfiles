@@ -1,0 +1,9 @@
+{
+  "startupConfigs": [
+    {
+      "preset": "default",
+      "pack": "minimal",
+      "widget": "bar"
+    }
+  ]
+}

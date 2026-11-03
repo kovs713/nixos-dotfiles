@@ -1,0 +1,4 @@
+# Generated local state and backup files do not belong in Git.
+*.bak
+*.log
+.local/

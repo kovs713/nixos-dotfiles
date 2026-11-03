@@ -1,0 +1,13 @@
+{
+  "Hotkey": "Ctrl + Alt + F12",
+  "Theme": "Darker",
+  "SelectNextItemHotkey": "Tab",
+  "SelectNextItemHotkey2": "Ctrl + N",
+  "SelectPrevItemHotkey": "Shift + Tab",
+  "SelectPrevItemHotkey2": "Ctrl + P",
+  "ShowAtTopmost": true,
+  "HideOnStartup": true,
+  "QueryBoxFont": "Segoe UI",
+  "ResultFont": "Segoe UI",
+  "ResultSubFont": "Segoe UI"
+}

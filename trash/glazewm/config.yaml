@@ -1,0 +1,254 @@
+general:
+  # Commands to run when the WM has started. This is useful for running a
+  # script or launching another application.
+  # Example: The below command launches Zebar.
+  startup_commands: ['shell-exec %ProgramFiles%/glzr.io/Zebar/zebar.exe']
+
+  # Commands to run just before the WM is shutdown.
+  # Example: The below command kills Zebar.
+  shutdown_commands: []
+
+  # Commands to run after the WM config is reloaded.
+  config_reload_commands: []
+
+  # Whether to automatically focus windows underneath the cursor.
+  focus_follows_cursor: false
+
+  # Whether to switch back and forth between the previously focused
+  # workspace when focusing the current workspace.
+  toggle_workspace_on_refocus: false
+
+  cursor_jump:
+    # Whether to automatically move the cursor on the specified trigger.
+    enabled: true
+
+    # Trigger for cursor jump:
+    # - 'monitor_focus': Jump when focus changes between monitors.
+    # - 'window_focus': Jump when focus changes between windows.
+    trigger: 'monitor_focus'
+
+  # How windows should be hidden when switching workspaces.
+  # - 'cloak': (Windows-only) Recommended option for Windows.
+  # - 'hide': (Windows-only) Legacy option for Windows. Has stability issues with some apps.
+  # - 'place_in_corner': Artifically hides the window by placing it in the corner of the
+  #   monitor. On macOS, this is always used instead of cloak/hide.
+  hide_method: 'cloak'
+
+  # Affects which windows get shown in the native Windows taskbar. Has no
+  # effect if `hide_method: 'hide'`.
+  # - 'true': Show all windows (regardless of workspace).
+  # - 'false': Only show windows from the currently shown workspaces.
+  show_all_in_taskbar: false
+
+gaps:
+  # Whether to scale the gaps with the DPI of the monitor.
+  scale_with_dpi: true
+
+  # Gap between adjacent windows.
+  inner_gap: '0px'
+
+  # Gap between windows and the screen edge.
+  outer_gap:
+    top: '30px'
+    right: '0px'
+    bottom: '0px'
+    left: '0px'
+
+window_effects:
+  # Visual effects to apply to the focused window.
+  focused_window:
+    # Highlight the window with a colored border.
+    # ** Exclusive to Windows 11 due to API limitations.
+    border:
+      enabled: true
+      color: '#6e6e6e'
+
+    # Remove the title bar from the window's frame. Note that this can
+    # cause rendering issues for some applications.
+    hide_title_bar:
+      enabled: false
+
+    # Change the corner style of the window's frame.
+    # ** Exclusive to Windows 11 due to API limitations.
+    corner_style:
+      enabled: true
+      # Allowed values: 'square', 'rounded', 'small_rounded'.
+      style: 'square'
+
+    # Change the transparency of the window.
+    transparency:
+      enabled: false
+      # Can be something like '95%' or '0.95' for slightly transparent windows.
+      # '0' or '0%' is fully transparent (and, by consequence, unfocusable).
+      opacity: '95%'
+
+  # Visual effects to apply to non-focused windows.
+  other_windows:
+    border:
+      enabled: true
+      color: '#808080'
+    hide_title_bar:
+      enabled: false
+    corner_style:
+      enabled: true
+      style: 'square'
+    transparency:
+      enabled: false
+      opacity: '0%'
+
+window_behavior:
+  # New windows are created in this state whenever possible.
+  # Allowed values: 'tiling', 'floating'.
+  initial_state: 'tiling'
+
+  # Sets the default options for when a new window is created. This also
+  # changes the defaults for when the state change commands, like
+  # `set-floating`, are used without any flags.
+  state_defaults:
+    floating:
+      # Whether to center floating windows by default.
+      centered: true
+
+      # Whether to show floating windows as always on top.
+      shown_on_top: false
+
+    fullscreen:
+      # Maximize the window if possible. If the window doesn't have a
+      # maximize button, then it'll be fullscreen'ed normally instead.
+      maximized: false
+
+      # Whether to show fullscreen windows as always on top.
+      shown_on_top: false
+
+workspaces:
+  - name: '1'
+  - name: '2'
+  - name: '3'
+  - name: '4'
+  - name: '5'
+  - name: '6'
+  - name: '7'
+  - name: '8'
+  - name: '9'
+
+window_rules:
+  - commands: ['ignore']
+    match:
+      - window_process: { equals: 'Flow.Launcher' }
+
+  # Adapted from home/hyprland.lua: Anki floating, centered, 1400x750.
+  - commands: ['set-floating --centered --width 1400px --height 750px']
+    match:
+      - window_process: { regex: '^(anki|Anki|anki-console)$' }
+
+  - commands: ['ignore']
+    match:
+      # Ignores any Zebar windows.
+      - window_process: { equals: 'zebar' }
+
+      # Ignores picture-in-picture windows for browsers.
+      - window_title: { regex: '[Pp]icture.in.[Pp]icture' }
+        window_class: { regex: 'Chrome_WidgetWin_1|MozillaDialogClass' }
+
+      # Ignore rules for various 3rd-party apps.
+      - window_process: { equals: 'PowerToys' }
+        window_class: { regex: 'HwndWrapper\[PowerToys\.PowerAccent.*?\]' }
+      - window_title: { equals: 'Command Palette' }
+        window_class: { equals: 'WinUIDesktopWin32WindowClass' }
+      - window_process: { equals: 'PowerToys' }
+        window_title: { regex: '.*? - Peek' }
+      - window_process: { equals: 'Lively' }
+        window_class: { regex: 'HwndWrapper' }
+      - window_process: { equals: 'EXCEL' }
+        window_class: { not_regex: 'XLMAIN' }
+      - window_process: { equals: 'WINWORD' }
+        window_class: { not_regex: 'OpusApp' }
+      - window_process: { equals: 'POWERPNT' }
+        window_class: { not_regex: 'PPTFrameClass' }
+
+binding_modes:
+  # When enabled, the focused window can be resized via arrow keys or HJKL.
+  - name: 'resize'
+    keybindings:
+      - commands: ['resize --width -2%']
+        bindings: ['h', 'left']
+      - commands: ['resize --width +2%']
+        bindings: ['l', 'right']
+      - commands: ['resize --height +2%']
+        bindings: ['k', 'up']
+      - commands: ['resize --height -2%']
+        bindings: ['j', 'down']
+      # Press enter/escape to return to default keybindings.
+      - commands: ['wm-disable-binding-mode --name resize']
+        bindings: ['escape', 'enter']
+
+# Adapted from /home/kovs/projects/nixos-dotfiles/home/hyprland.lua.
+# Super -> LWin. Win+H/L cycle windows; Win+arrows focus directionally; Windows locking disabled by user request. Alt+Space and CapsLock are handled by AutoHotkey.
+# Quickshell, voxtype, special workspaces and scrolling layout are not mapped.
+keybindings:
+  - commands: ['shell-exec %LOCALAPPDATA%/Microsoft/WindowsApps/wt.exe -p archlinux']
+    bindings: ['lwin+q', 'lwin+enter']
+  - commands: ['close']
+    bindings: ['lwin+c']
+  - commands: ['toggle-floating --centered']
+    bindings: ['lwin+f']
+  - commands: ['toggle-fullscreen']
+    bindings: ['lwin+p']
+  - commands: ['wm-enable-binding-mode --name resize']
+    bindings: ['lwin+r']
+  - commands: ['focus --direction left']
+    bindings: ['lwin+left']
+  - commands: ['focus --direction down']
+    bindings: ['lwin+j', 'lwin+down']
+  - commands: ['focus --direction up']
+    bindings: ['lwin+k', 'lwin+up']
+  - commands: ['focus --direction right']
+    bindings: ['lwin+right']
+  - commands: ['move --direction left']
+    bindings: ['lwin+shift+h', 'lwin+shift+left']
+  - commands: ['move --direction down']
+    bindings: ['lwin+shift+j', 'lwin+shift+down']
+  - commands: ['move --direction up']
+    bindings: ['lwin+shift+k', 'lwin+shift+up']
+  - commands: ['move --direction right']
+    bindings: ['lwin+shift+l', 'lwin+shift+right']
+  - commands: ['toggle-tiling-direction']
+    bindings: ['lwin+ctrl+v']
+  - commands: ['wm-cycle-focus']
+    bindings: ['lwin+ctrl+space']
+  - commands: ['wm-reload-config']
+    bindings: ['lwin+shift+r']
+  - commands: ['wm-toggle-pause']
+    bindings: ['lwin+shift+p']
+  - commands: ['wm-exit']
+    bindings: ['lwin+shift+e']
+  - commands: ['focus --workspace 1']
+    bindings: ['lwin+1']
+  - commands: ['move --workspace 1']
+    bindings: ['lwin+shift+1']
+
+  - commands: ['focus --workspace 2']
+    bindings: ['lwin+2']
+  - commands: ['move --workspace 2']
+    bindings: ['lwin+shift+2']
+
+  - commands: ['focus --workspace 3']
+    bindings: ['lwin+3']
+  - commands: ['move --workspace 3']
+    bindings: ['lwin+shift+3']
+
+  - commands: ['focus --workspace 4']
+    bindings: ['lwin+4']
+  - commands: ['move --workspace 4']
+    bindings: ['lwin+shift+4']
+
+  - commands: ['focus --workspace 5']
+    bindings: ['lwin+5']
+  - commands: ['move --workspace 5']
+    bindings: ['lwin+shift+5']
+
+  # Wrap through windows on this workspace; arrow keys remain directional.
+  - commands: ['shell-exec --hide-window powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File %USERPROFILE%/.glzr/glazewm/focus-cycle.ps1 -Direction Previous']
+    bindings: ['lwin+h']
+  - commands: ['shell-exec --hide-window powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File %USERPROFILE%/.glzr/glazewm/focus-cycle.ps1 -Direction Next']
+    bindings: ['lwin+l']

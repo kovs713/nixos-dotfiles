@@ -1,0 +1,123 @@
+{
+    "$help": "https://aka.ms/terminal-documentation",
+    "$schema": "https://aka.ms/terminal-profiles-schema",
+    "actions": [],
+    "alwaysOnTop": true,
+    "autoHideWindow": false,
+    "copyFormatting": "none",
+    "copyOnSelect": true,
+    "defaultProfile": "{0f5b7db7-c270-5921-aab4-e7527c039151}",
+    "initialCols": 80,
+    "initialRows": 30,
+    "keybindings": 
+    [
+        {
+            "id": "Terminal.DuplicatePaneAuto",
+            "keys": "alt+shift+d"
+        },
+        {
+            "id": "Terminal.CopyToClipboard",
+            "keys": "ctrl+shift+c"
+        },
+        {
+            "id": "Terminal.PasteFromClipboard",
+            "keys": "shift+insert"
+        },
+        {
+            "id": "Terminal.CopyToClipboard",
+            "keys": "ctrl+insert"
+        },
+        {
+            "id": "Terminal.PasteFromClipboard",
+            "keys": "ctrl+shift+v"
+        },
+        {
+            "id": null,
+            "keys": "alt+space"
+        }
+    ],
+    "language": "en-US",
+    "newTabMenu": 
+    [
+        {
+            "type": "remainingProfiles"
+        }
+    ],
+    "profiles": 
+    {
+        "defaults": 
+        {
+            "colorScheme": "CGA",
+            "font": 
+            {
+                "face": "Cascadia Code",
+                "size": 16
+            }
+        },
+        "list": 
+        [
+            {
+                "commandline": "%SystemRoot%\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+                "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
+                "hidden": false,
+                "name": "Windows PowerShell"
+            },
+            {
+                "commandline": "%SystemRoot%\\System32\\cmd.exe",
+                "guid": "{0caa0dad-35be-5f56-a8ff-afceeeaa6101}",
+                "hidden": false,
+                "name": "Command Prompt"
+            },
+            {
+                "antialiasingMode": "grayscale",
+                "colorScheme": "kovs black",
+                "cursorShape": "filledBox",
+                "font": 
+                {
+                    "face": "CaskaydiaMono Nerd Font",
+                    "size": 20
+                },
+                "guid": "{0f5b7db7-c270-5921-aab4-e7527c039151}",
+                "hidden": false,
+                "name": "archlinux",
+                "opacity": 100,
+                "padding": "0",
+                "source": "Microsoft.WSL",
+                "startingDirectory": "\\\\wsl.localhost\\archlinux\\home\\kovs",
+                "useAcrylic": false
+            }
+        ]
+    },
+    "rendering.graphicsAPI": "direct3d11",
+    "rendering.software": true,
+    "schemes": 
+    [
+        {
+            "background": "#000000",
+            "black": "#000000",
+            "blue": "#8D8D8D",
+            "brightBlack": "#7A7A7A",
+            "brightBlue": "#8D8D8D",
+            "brightCyan": "#B0B0B0",
+            "brightGreen": "#B6B6B6",
+            "brightPurple": "#9B9B9B",
+            "brightRed": "#A4A4A4",
+            "brightWhite": "#FFFFFF",
+            "brightYellow": "#CECECE",
+            "cursorColor": "#FFFFFF",
+            "cyan": "#B0B0B0",
+            "foreground": "#FFFFFF",
+            "green": "#B6B6B6",
+            "name": "kovs black",
+            "purple": "#9B9B9B",
+            "red": "#A4A4A4",
+            "selectionBackground": "#505050",
+            "white": "#FFFFFF",
+            "yellow": "#CECECE"
+        }
+    ],
+    "showTabsFullscreen": false,
+    "tabWidthMode": "compact",
+    "theme": "system",
+    "themes": []
+}
