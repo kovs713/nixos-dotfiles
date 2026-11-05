@@ -6,6 +6,7 @@ set -u
 case "${1:-}" in
     annotate) hyprshot -m region -z --raw | satty --filename - ;;
     clipboard) exec hyprshot -m region -z --clipboard-only ;;
+    ocr) set -o pipefail; hyprshot -m region -z --raw | tesseract stdin stdout -l eng+rus 2>/dev/null | wl-copy && notify-send -a Shell "Text copied" "Recognized text copied to clipboard" ;;
     pick) exec hyprpicker -a ;;
-    *) echo "usage: shot [annotate|clipboard|pick]" >&2; exit 2 ;;
+    *) echo "usage: shot [annotate|clipboard|ocr|pick]" >&2; exit 2 ;;
 esac

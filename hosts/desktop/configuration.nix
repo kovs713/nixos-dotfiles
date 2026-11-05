@@ -47,19 +47,15 @@
     ];
   };
 
-  # 480GB LUKS disk (sdc2), btrfs with the old omarchy install
-  environment.etc."crypttab".text = ''
-    cryptdata UUID=192da2fb-4250-4e06-a490-5a0f55d4b34d none luks
-  '';
-
-  fileSystems."/mnt/cryptdata" = {
-    device = "/dev/mapper/cryptdata";
-    fsType = "btrfs";
-    options = [
-      "nofail"
-      "compress=zstd"
-      "x-systemd.requires=systemd-cryptsetup@cryptdata.service"
-      "x-systemd.after=systemd-cryptsetup@cryptdata.service"
-    ];
-  };
+  # Kingston 480GB SSD, shared by game launchers and standalone games
+  # fileSystems."/mnt/games" = {
+  #   device = "/dev/disk/by-id/ata-KINGSTON_SA400S37480G_50026B7383076C70-part1";
+  #   fsType = "btrfs";
+  #   options = [
+  #     "nofail"
+  #     "compress=zstd"
+  #     "x-systemd.automount"
+  #     "x-systemd.device-timeout=10"
+  #   ];
+  # };
 }

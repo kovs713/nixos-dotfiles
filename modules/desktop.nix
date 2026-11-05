@@ -96,6 +96,7 @@ in
   ];
 
   environment.systemPackages = with pkgs; [
+    caligula
     xdg-utils
   ];
 }

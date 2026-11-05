@@ -18,7 +18,6 @@
     nixfmt
     nodejs_latest
     oxlint
-    oxfmt
     pnpm
     bun
     nil

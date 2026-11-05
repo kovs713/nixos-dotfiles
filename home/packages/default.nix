@@ -17,6 +17,7 @@ in
       anki
       kid3
       vial
+      qbittorrent
 
       # cli
       bitwarden-cli

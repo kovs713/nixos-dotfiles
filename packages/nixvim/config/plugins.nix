@@ -131,13 +131,13 @@
 
         # oxlint is a linter, not a formatter -- nvim-lint handles it
         formatters_by_ft = {
-          javascript = [ "oxfmt" ];
-          typescript = [ "oxfmt" ];
-          javascriptreact = [ "oxfmt" ];
-          typescriptreact = [ "oxfmt" ];
-          vue = [ "oxfmt" ];
-          svelte = [ "oxfmt" ];
-          astro = [ "oxfmt" ];
+          javascript = [ "bun" ];
+          typescript = [ "bun" ];
+          javascriptreact = [ "bun" ];
+          typescriptreact = [ "bun" ];
+          vue = [ "bun" ];
+          svelte = [ "bun" ];
+          astro = [ "bun" ];
           solidity = [ "solhint" ];
           css = [ "prettier" ];
           html = [ "prettier" ];
@@ -157,6 +157,11 @@
         };
 
         formatters = {
+          bun = {
+            command = "bun";
+            args = [ "fmt" "--stdin-filepath" "$FILENAME" ];
+          };
+
           prettier = {
             args = [
               "--stdin-filepath"

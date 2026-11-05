@@ -11,6 +11,7 @@
 
     hyprpicker
     hyprshot
+    (tesseract.override { enableLanguages = [ "eng" "rus" ]; })
     satty
     gpu-screen-recorder
 

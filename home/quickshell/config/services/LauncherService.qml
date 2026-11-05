@@ -31,6 +31,13 @@ QtObject {
     }, {
         "kind": "shell",
         "category": "Screen",
+        "name": "Screenshot: copy text",
+        "subtitle": "Recognize text from a selected region, locally",
+        "mdi": Core.Icons.camera,
+        "command": "shot ocr"
+    }, {
+        "kind": "shell",
+        "category": "Screen",
         "name": "Colour picker",
         "subtitle": "Pick a colour from the screen",
         "mdi": Core.Icons.palette,
