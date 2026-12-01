@@ -11,6 +11,6 @@
     ./mimeapps.nix
     ./secrets.nix
     ./session.nix
-    ./voxtype.nix
+    # ./voxtype.nix
   ];
 }

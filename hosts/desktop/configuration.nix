@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
 {
   programs.steam = {
     enable = true;
@@ -24,6 +24,11 @@
     gvfs
     mangohud
     vulkan-tools
+
+    lutris
+    (import inputs.curseforge { inherit pkgs; }).curseforge
+    wineWow64Packages.staging
+    winetricks
   ];
 
   services.udisks2.enable = true;

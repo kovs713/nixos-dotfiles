@@ -127,6 +127,9 @@
 
     nixpkgs-opencode.url = "github:nixos/nixpkgs/nixos-unstable";
 
+    curseforge.url = "github:Adamekka/nur-packages";
+    curseforge.inputs.nixpkgs.follows = "nixpkgs";
+
     nixvim.url = "github:nix-community/nixvim";
     nixvim.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -143,8 +146,8 @@
     hyprland.url = "github:kovs713/Hyprland?ref=feat/omit-capture";
     hyprland.inputs.nixpkgs.follows = "nixpkgs";
 
-    voxtype.url = "github:peteonrails/voxtype/v1.0.1";
-    voxtype.inputs.nixpkgs.follows = "nixpkgs";
+    # voxtype.url = "github:peteonrails/voxtype/v1.0.1";
+    # voxtype.inputs.nixpkgs.follows = "nixpkgs";
 
     agenix.url = "github:Mic92/agenix";
     agenix.inputs.nixpkgs.follows = "nixpkgs";

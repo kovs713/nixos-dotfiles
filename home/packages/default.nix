@@ -11,6 +11,7 @@ in
     with pkgs;
     [
       ayugram-desktop
+      (discord.override { withVencord = true; })
       photocraft
       obsidian
       dstask
