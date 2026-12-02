@@ -151,5 +151,8 @@
 
     agenix.url = "github:Mic92/agenix";
     agenix.inputs.nixpkgs.follows = "nixpkgs";
+
+    zapret-discord-youtube.url = "github:kartavkun/zapret-discord-youtube";
+    zapret-discord-youtube.inputs.nixpkgs.follows = "nixpkgs";
   };
 }

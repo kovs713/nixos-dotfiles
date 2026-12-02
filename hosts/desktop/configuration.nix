@@ -1,4 +1,4 @@
-{ pkgs, inputs, ... }:
+{ pkgs, ... }:
 {
   programs.steam = {
     enable = true;
@@ -7,9 +7,6 @@
     dedicatedServer.openFirewall = false;
     localNetworkGameTransfers.openFirewall = false;
   };
-
-  programs.gamemode.enable = true;
-  hardware.graphics.enable32Bit = true;
 
   services.udev.extraRules = ''
     SUBSYSTEM=="i2c-dev", KERNEL=="i2c-[0-9]*", MODE="0660", GROUP="users"
@@ -22,13 +19,6 @@
     udisks
     gnome-disk-utility
     gvfs
-    mangohud
-    vulkan-tools
-
-    lutris
-    (import inputs.curseforge { inherit pkgs; }).curseforge
-    wineWow64Packages.staging
-    winetricks
   ];
 
   services.udisks2.enable = true;

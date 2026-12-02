@@ -19,6 +19,7 @@ in
       kid3
       vial
       qbittorrent
+      throne
 
       # cli
       bitwarden-cli

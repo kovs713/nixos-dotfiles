@@ -1,5 +1,13 @@
 { pkgs, ... }:
 {
+  environment.systemPackages = with pkgs; [
+    acpi
+    iw
+    powertop
+
+    umu-launcher
+  ];
+
   services.syncthing = {
     user = "nixos-laptop";
   };
@@ -21,10 +29,4 @@
     HandleLidSwitchExternalPower = "ignore";
     HandleLidSwitchDocked = "ignore";
   };
-
-  environment.systemPackages = with pkgs; [
-    acpi
-    iw
-    powertop
-  ];
 }
