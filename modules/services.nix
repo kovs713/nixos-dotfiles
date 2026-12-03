@@ -46,7 +46,7 @@ in
 
   services.zapret-discord-youtube = {
     enable = true;
-    configName = "general(ALT12)";
+    configName = "general (ALT12)";
     gameFilter = "all";
   };
 }

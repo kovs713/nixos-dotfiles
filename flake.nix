@@ -137,6 +137,9 @@
     zen-browser.inputs.nixpkgs.follows = "nixpkgs";
     zen-browser.inputs.home-manager.follows = "home-manager";
 
+    brave-previews.url = "github:drishal/brave-browser-flake";
+    brave-previews.inputs.nixpkgs.follows = "nixpkgs";
+
     stylix.url = "github:nix-community/stylix/master";
     stylix.inputs.nixpkgs.follows = "nixpkgs";
 
@@ -146,8 +149,8 @@
     hyprland.url = "github:kovs713/Hyprland?ref=feat/omit-capture";
     hyprland.inputs.nixpkgs.follows = "nixpkgs";
 
-    # voxtype.url = "github:peteonrails/voxtype/v1.0.1";
-    # voxtype.inputs.nixpkgs.follows = "nixpkgs";
+    voxtype.url = "github:peteonrails/voxtype/v1.0.1";
+    voxtype.inputs.nixpkgs.follows = "nixpkgs";
 
     agenix.url = "github:Mic92/agenix";
     agenix.inputs.nixpkgs.follows = "nixpkgs";
