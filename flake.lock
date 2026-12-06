@@ -23,35 +23,6 @@
         "type": "github"
       }
     },
-    "apple-fonts": {
-      "inputs": {
-        "ci": "ci",
-        "nixpkgs": [
-          "nixpkgs"
-        ],
-        "ny": "ny",
-        "sf-arabic": "sf-arabic",
-        "sf-armenian": "sf-armenian",
-        "sf-compact": "sf-compact",
-        "sf-georgian": "sf-georgian",
-        "sf-hebrew": "sf-hebrew",
-        "sf-mono": "sf-mono",
-        "sf-pro": "sf-pro"
-      },
-      "locked": {
-        "lastModified": 1793889225,
-        "narHash": "sha256-Fjj4Xtklbx6ki5/O+WgiKbJrm+wsI9lVUVNo7OKXsAo=",
-        "owner": "Lyndeno",
-        "repo": "apple-fonts.nix",
-        "rev": "58b7ab5a049c57c4f38f27eac84f45e2903bb687",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Lyndeno",
-        "repo": "apple-fonts.nix",
-        "type": "github"
-      }
-    },
     "aquamarine": {
       "inputs": {
         "hyprutils": [
@@ -153,32 +124,6 @@
         "type": "github"
       }
     },
-    "blueprint": {
-      "inputs": {
-        "nixpkgs": [
-          "apple-fonts",
-          "ci",
-          "nixpkgs"
-        ],
-        "systems": [
-          "apple-fonts",
-          "ci"
-        ]
-      },
-      "locked": {
-        "lastModified": 1776249299,
-        "narHash": "sha256-Dt9t1TGRmJFc0xVYhttNBD6QsAgHOHCArqGa0AyjrJY=",
-        "owner": "numtide",
-        "repo": "blueprint",
-        "rev": "56131e8628f173d24a27f6d27c0215eff57e40dd",
-        "type": "github"
-      },
-      "original": {
-        "owner": "numtide",
-        "repo": "blueprint",
-        "type": "github"
-      }
-    },
     "brave-previews": {
       "inputs": {
         "flake-utils": "flake-utils",
@@ -187,38 +132,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796275797,
-        "narHash": "sha256-GLTuejLSUB29fjT5Hs/Gx711pvUTsYO7gBE/FPu6dU8=",
+        "lastModified": 1796481601,
+        "narHash": "sha256-fkjNR8CcC0hKG8RldtsBCR6fmwTvZQbTIqUHF5Kf8z0=",
         "owner": "drishal",
         "repo": "brave-browser-flake",
-        "rev": "b0ad8116c9450db17e7297b15e3ce4d3d79765dd",
+        "rev": "a670909a8d2d0ab1b7791a831fc6ef607a7c1930",
         "type": "github"
       },
       "original": {
         "owner": "drishal",
         "repo": "brave-browser-flake",
-        "type": "github"
-      }
-    },
-    "ci": {
-      "inputs": {
-        "blueprint": "blueprint",
-        "nixpkgs": [
-          "apple-fonts",
-          "nixpkgs"
-        ]
-      },
-      "locked": {
-        "lastModified": 1779849193,
-        "narHash": "sha256-Bc80n+fA3NtxqYHWcdb1XFuYLaV+yX2xnvDRnwAv4ak=",
-        "owner": "Lyndeno",
-        "repo": "ci",
-        "rev": "38cfa6f01bdaf91bc4ce44176b322bab2bb208a0",
-        "type": "github"
-      },
-      "original": {
-        "owner": "Lyndeno",
-        "repo": "ci",
         "type": "github"
       }
     },
@@ -229,11 +152,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796298596,
-        "narHash": "sha256-+TAPl24NJhcfItiZbG+fJGdWiHrKM9wo2BPjFReDfDY=",
+        "lastModified": 1796494545,
+        "narHash": "sha256-nAn9tk+2FrFbqdiBxm9u0ARZC9ZuI9Zi0nBYdSARTVo=",
         "owner": "Adamekka",
         "repo": "nur-packages",
-        "rev": "004ff15f75620c5daba500fe0e1bb3e3f49b5749",
+        "rev": "ff050a36d3d9e287691ef321d00ae9fc616bcddf",
         "type": "github"
       },
       "original": {
@@ -437,11 +360,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796309565,
-        "narHash": "sha256-iWVYnOfaPAyAwOsmObU2mZxdvAm70yruQ+hnThl5syw=",
+        "lastModified": 1796531898,
+        "narHash": "sha256-qbubcicmDsxsUVthUv5WFdfAdWdFfyQmlPjSkFQ4MZs=",
         "owner": "nix-community",
         "repo": "home-manager",
-        "rev": "782454e2b534532bf0dfbd23227cd9c98a7a7f28",
+        "rev": "f06f91ad43ac40f9919a32d671feff3777260870",
         "type": "github"
       },
       "original": {
@@ -811,11 +734,11 @@
         "systems": "systems_4"
       },
       "locked": {
-        "lastModified": 1796144338,
-        "narHash": "sha256-4gPWTIkBtpaCcMT4cdCvWtgMEJ0x4HTLpZMoA9AnIoA=",
+        "lastModified": 1796442931,
+        "narHash": "sha256-TqEYVphr9p7RNjDvKvQvd3O+Us1c2eGW1eFLfx7zp/0=",
         "owner": "nix-community",
         "repo": "nixvim",
-        "rev": "7d41d2cb455a3f1426e36339832b032731ef7d8b",
+        "rev": "070b345db450ac19f7da2c2782c4af59740d5872",
         "type": "github"
       },
       "original": {
@@ -847,18 +770,6 @@
         "owner": "nix-community",
         "repo": "NUR",
         "type": "github"
-      }
-    },
-    "ny": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-3257NAH4qlan2YHVLpNRy7x8IJqR2pal3OzFo/ykqXs=",
-        "type": "file",
-        "url": "https://devimages-cdn.apple.com/design/resources/download/NY.dmg"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://devimages-cdn.apple.com/design/resources/download/NY.dmg"
       }
     },
     "pre-commit-hooks": {
@@ -906,7 +817,6 @@
     "root": {
       "inputs": {
         "agenix": "agenix",
-        "apple-fonts": "apple-fonts",
         "brave-previews": "brave-previews",
         "curseforge": "curseforge",
         "home-manager": "home-manager_2",
@@ -919,90 +829,6 @@
         "voxtype": "voxtype",
         "zapret-discord-youtube": "zapret-discord-youtube",
         "zen-browser": "zen-browser"
-      }
-    },
-    "sf-arabic": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-/0gjRimqvZyE60xYxxPdlU+7Q2LJnnvtbmwOP0YmS9U=",
-        "type": "file",
-        "url": "https://devimages-cdn.apple.com/design/resources/download/SF-Arabic.dmg"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://devimages-cdn.apple.com/design/resources/download/SF-Arabic.dmg"
-      }
-    },
-    "sf-armenian": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-rRoDkbNMYkzOHZmQm96Zv80TZvRlAeoxkv4pMHP5nUg=",
-        "type": "file",
-        "url": "https://devimages-cdn.apple.com/design/resources/download/SF-Armenian.dmg"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://devimages-cdn.apple.com/design/resources/download/SF-Armenian.dmg"
-      }
-    },
-    "sf-compact": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-5qI/CsQ4O06tlYKVCw6DDukYEeaWdB6iO6un0XUqTkw=",
-        "type": "file",
-        "url": "https://devimages-cdn.apple.com/design/resources/download/SF-Compact.dmg"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://devimages-cdn.apple.com/design/resources/download/SF-Compact.dmg"
-      }
-    },
-    "sf-georgian": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-IevVNOC28IiR45YfI3PsZzXLMRxuB5u7UiE53Zn6tRU=",
-        "type": "file",
-        "url": "https://devimages-cdn.apple.com/design/resources/download/SF-Georgian.dmg"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://devimages-cdn.apple.com/design/resources/download/SF-Georgian.dmg"
-      }
-    },
-    "sf-hebrew": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-Dw84kYwMpCtKKKqm8cZcQ9TZ7GayU5MO7W0LJw0Rcwk=",
-        "type": "file",
-        "url": "https://devimages-cdn.apple.com/design/resources/download/SF-Hebrew.dmg"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://devimages-cdn.apple.com/design/resources/download/SF-Hebrew.dmg"
-      }
-    },
-    "sf-mono": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-ICdHRFdNL7PM/fXJUzS7LgZxZiqcyIuCMHLze4En4vg=",
-        "type": "file",
-        "url": "https://devimages-cdn.apple.com/design/resources/download/SF-Mono.dmg"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://devimages-cdn.apple.com/design/resources/download/SF-Mono.dmg"
-      }
-    },
-    "sf-pro": {
-      "flake": false,
-      "locked": {
-        "narHash": "sha256-vDM+4k+glslI427ijDZNXR+5zEfve8FhR1/IiTVNlRQ=",
-        "type": "file",
-        "url": "https://devimages-cdn.apple.com/design/resources/download/SF-Pro.dmg"
-      },
-      "original": {
-        "type": "file",
-        "url": "https://devimages-cdn.apple.com/design/resources/download/SF-Pro.dmg"
       }
     },
     "stylix": {
@@ -1279,11 +1105,11 @@
         "zapret-flowseal": "zapret-flowseal"
       },
       "locked": {
-        "lastModified": 1796311798,
-        "narHash": "sha256-caGRPShgqIiEKdd1wmChqj/cCiIqPLfT2i5/fC8qDa0=",
+        "lastModified": 1796467136,
+        "narHash": "sha256-zbNlfkp6A+0yUnhQeGD5mOzPiCqEathiar5gfy8FKE8=",
         "owner": "kartavkun",
         "repo": "zapret-discord-youtube",
-        "rev": "605afcaf057daca21d4de6bcf99cceb71dda39f7",
+        "rev": "b388ef00f2a74f7d25bc8b35b33f611727038472",
         "type": "github"
       },
       "original": {
@@ -1318,11 +1144,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796272708,
-        "narHash": "sha256-FBoohwWijCJxc6tnkBSs6j0jBmDaKogwC/FJ8mLe5ME=",
+        "lastModified": 1796508656,
+        "narHash": "sha256-aCCRGQjB/RYgGmHwBznaX4x7Cnrlmt21N9OVcECBipM=",
         "owner": "0xc000022070",
         "repo": "zen-browser-flake",
-        "rev": "bcbb543bca0470d9da9125d5626d7a67be4a928a",
+        "rev": "3fbf7eed3c215aba7a64e37d4e75a28538d080b8",
         "type": "github"
       },
       "original": {

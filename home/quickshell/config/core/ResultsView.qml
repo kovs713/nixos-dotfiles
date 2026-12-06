@@ -6,10 +6,17 @@ GridView {
     id: root
 
     property int selectedIndex: 0
+    property var lastPointerPosition: null
 
     signal selectionRequested(int index)
 
-    function selectAt(x, y) {
+    function selectAt(x, y, position) {
+        const previous = root.lastPointerPosition;
+        root.lastPointerPosition = position;
+        // Qt sends a hover position on entry even if the pointer hasn't moved.
+        if (previous === null || (previous.x === position.x && previous.y === position.y))
+            return;
+
         const index = root.indexAt(x, y);
         if (index >= 0 && index !== root.selectedIndex)
             root.selectionRequested(index);

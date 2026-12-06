@@ -64,6 +64,34 @@ TestCase {
         return [{ tag: "rows", view: list }, { tag: "grid", view: grid }];
     }
 
+    function test_pointerEnterKeepsKeyboardSelection() {
+        const view = createTemporaryObject(listComponent, this);
+        verify(view !== null);
+        const next = view.itemAtIndex(1);
+        verify(next !== null);
+
+        mouseMove(next, 10, 15);
+        compare(view.selectedIndex, 0, "Entering a popup under the cursor must not select a result");
+        mouseMove(next, 11, 15);
+        compare(view.selectedIndex, 1, "Moving the cursor must select the result");
+    }
+
+    Component {
+        id: listComponent
+        Core.ResultsView {
+            id: popup
+            x: 250
+            width: 200
+            height: 150
+            model: 3
+            onSelectionRequested: index => selectedIndex = index
+            delegate: Core.ListRow {
+                width: popup.cellWidth
+                height: popup.rowHeight
+            }
+        }
+    }
+
     function test_pointerAndKeyboardShareSelection(data) {
         const view = data.view;
         const previous = view.itemAtIndex(0);

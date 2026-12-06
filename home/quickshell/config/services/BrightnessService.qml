@@ -53,7 +53,9 @@ Singleton {
     }
 
     function refresh() {
-        Core.Util.restart(root.probe);
+        // Restarting the probe leaves its DDC subprocess competing for the bus.
+        if (!root.probe.running)
+            root.probe.running = true;
     }
 
     function step(up) {

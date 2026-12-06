@@ -55,7 +55,7 @@ bind("SUPER + l", hl.dsp.focus({ direction = "r" }))
 hl.config({
 	animations = { enabled = false },
 	binds = { hide_special_on_workspace_change = true },
-	cursor = { no_hardware_cursors = 1 },
+	cursor = { no_hardware_cursors = 1, hide_on_key_press = true },
 	decoration = {
 		blur = { enabled = false },
 		dim_special = 0.45,

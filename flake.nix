@@ -64,8 +64,6 @@
             {
               nixpkgs.config.allowUnfree = true;
               nixpkgs.overlays = [
-                inputs.apple-fonts.overlays.default
-
                 (final: prev: {
                   zen-browser = inputs.zen-browser.packages.${system}.default;
                 })
@@ -150,9 +148,6 @@
 
     stylix.url = "github:nix-community/stylix/master";
     stylix.inputs.nixpkgs.follows = "nixpkgs";
-
-    apple-fonts.url = "github:Lyndeno/apple-fonts.nix";
-    apple-fonts.inputs.nixpkgs.follows = "nixpkgs";
 
     hyprland.url = "github:kovs713/Hyprland?ref=feat/omit-capture";
     hyprland.inputs.nixpkgs.follows = "nixpkgs";

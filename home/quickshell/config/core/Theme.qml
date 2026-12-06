@@ -118,7 +118,7 @@ QtObject {
 
     readonly property int spacing: 6
 
-    readonly property string fontFamily: fonts.interface || "SFProDisplay Nerd Font"
+    readonly property string fontFamily: fonts.interface || "Inter"
     readonly property string fontMono: fonts.terminal || "CaskaydiaMono Nerd Font"
 
     readonly property string iconFont: fonts.terminal || "CaskaydiaMono Nerd Font"

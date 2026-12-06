@@ -1,7 +1,6 @@
 {
   pkgs,
   inputs,
-  system,
   variant,
   ...
 }:
@@ -28,8 +27,8 @@ in
 
     fonts = {
       sansSerif = {
-        package = inputs.apple-fonts.packages.${system}.sf-pro-nerd;
-        name = "SFProDisplay Nerd Font";
+        package = pkgs.inter;
+        name = "Inter";
       };
       serif = {
         package = pkgs.merriweather;

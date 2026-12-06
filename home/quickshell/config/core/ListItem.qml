@@ -32,10 +32,10 @@ Rectangle {
         cursorShape: Qt.PointingHandCursor
         acceptedButtons: Qt.LeftButton | Qt.RightButton
 
-        onPositionChanged: function () {
+        onPositionChanged: function (event) {
             const view = root.GridView.view as Core.ResultsView;
             if (pointer.containsMouse && view)
-                view.selectAt(root.x, root.y);
+                view.selectAt(root.x, root.y, pointer.mapToItem(null, event.x, event.y));
         }
 
         onClicked: function (event) {
