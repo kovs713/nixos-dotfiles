@@ -3,6 +3,7 @@ local function bind(key, dispatcher, options)
 end
 
 bind("SUPER + Q", hl.dsp.exec_cmd("ghostty"))
+bind("SUPER + E", hl.dsp.exec_cmd("nautilus"))
 bind("SUPER + C", hl.dsp.window.close())
 bind("SUPER + F", hl.dsp.window.float({ action = "toggle" }))
 bind("SUPER + P", hl.dsp.window.fullscreen({ action = "toggle" }))
