@@ -8,6 +8,7 @@
     vulkan-tools
 
     lutris
+    osu-lazer-bin
     (import inputs.curseforge { inherit pkgs; }).curseforge
     wineWow64Packages.staging
     winetricks
