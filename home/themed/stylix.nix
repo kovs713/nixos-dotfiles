@@ -68,7 +68,6 @@ in
       lazygit.enable = true;
       k9s.enable = true;
       starship.enable = true;
-      zed.enable = true;
       obsidian.enable = true;
 
       opencode.enable = false;

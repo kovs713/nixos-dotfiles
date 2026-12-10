@@ -3,33 +3,44 @@
   lib,
   pkgs,
   variant,
+  i3,
   ...
 }:
 {
   imports = [ ./theme.nix ];
 
-  home.packages = with pkgs; [
-    quickshell
+  home.packages =
+    with pkgs;
+    [
+      quickshell
 
-    # What the bar shells out to.
-    wayland-utils
-    libnotify
+      # What the bar shells out to.
+      wayland-utils
+      libnotify
 
-    # Clipboard
-    wl-clipboard
-    cliphist
+      # Clipboard
+      wl-clipboard
+      cliphist
 
-    brightnessctl
-    ddcutil
-    hyprsunset
+      brightnessctl
+      ddcutil
+      hyprsunset
 
-    netcat-openbsd
-  ];
+      netcat-openbsd
+    ]
+    ++ lib.optional i3 i3status;
 
   xdg.configFile."quickshell".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/home/quickshell/config";
 
   xdg.configFile."cliphist/config".text = "max-items 10000\n";
+
+  xdg.configFile."shell/i3status.conf" = lib.mkIf i3 {
+    source = pkgs.runCommand "i3status-i3bar.conf" { } ''
+      sed '/^general {/a\        output_format = "i3bar"' \
+        ${pkgs.i3status}/etc/i3status.conf > "$out"
+    '';
+  };
 
   xdg.dataFile."dbus-1/services/org.freedesktop.Notifications.service".text = ''
     [D-BUS Service]
@@ -52,6 +63,10 @@
       ];
       Requires = [ "dbus.socket" ];
       ConditionEnvironment = "WAYLAND_DISPLAY";
+      X-Restart-Triggers = [
+        config.xdg.configFile."shell/theme.json".source
+      ]
+      ++ lib.optional i3 config.xdg.configFile."shell/i3status.conf".source;
       StartLimitBurst = 8;
       StartLimitIntervalSec = 60;
     };

@@ -1,6 +1,7 @@
+pragma ComponentBehavior: Bound
+
 import QtQuick
 import Quickshell
-import Quickshell.Io
 
 import "../core" as Core
 import "../services" as Services
@@ -9,11 +10,11 @@ Core.LauncherView {
     id: launcher
 
     launcherId: "launcher"
-    promptIcon: Core.Icons.search
+    promptIcon: Core.Theme.i3 ? "drun:" : Core.Icons.search
     placeholder: "Search apps, = calc, > commands"
 
-    cardWidth: 460
-    rowHeight: 44
+    cardWidth: Core.Theme.i3 ? 540 : 460
+    rowHeight: Core.Theme.i3 ? 32 : 44
 
     columns: 1
 
@@ -46,14 +47,14 @@ Core.LauncherView {
 
             anchors.fill: parent
 
-            anchors.leftMargin: 12
-            anchors.rightMargin: 12
+            anchors.leftMargin: Core.Theme.i3 ? 0 : 12
+            anchors.rightMargin: anchors.leftMargin
 
             model: launcher.results
             selectedIndex: launcher.selectedIndex
             onSelectionRequested: index => launcher.selectedIndex = index
 
-            rowHeight: 40
+            rowHeight: Core.Theme.i3 ? launcher.rowHeight : 40
 
             emptyText: "No matching applications"
 
@@ -92,7 +93,7 @@ Core.LauncherView {
                     ? row.modelData.category + (details.length > 0 ? " · " + details : "")
                     : details
 
-                subtitle: row.prefix
+                subtitle: Core.Theme.i3 ? "" : row.prefix
                 trailing: row.modelData.category
 
                 selected: row.index === list.selectedIndex

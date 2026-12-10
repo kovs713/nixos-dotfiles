@@ -223,7 +223,7 @@ Item {
 
                 color: Core.Theme.accent
 
-                font.family: Core.Theme.iconFont
+                font.family: Core.Theme.i3 ? Core.Theme.fontMono : Core.Theme.iconFont
 
                 font.pixelSize: Core.Theme.iconSize
             }

@@ -20,6 +20,7 @@ in
       vial
       qbittorrent
       throne
+      pinta
 
       # cli
       bitwarden-cli
@@ -39,6 +40,7 @@ in
       nautilus
       chafa
       imagemagick # snacks.image needs magick/identify
+      pavucontrol
       mpv
       imv
     ]

@@ -13,6 +13,7 @@ PanelWindow {
     id: root
 
     anchors {
+        top: Core.Theme.i3
         bottom: true
         left: true
         right: true
@@ -60,7 +61,9 @@ PanelWindow {
         regions: [root.surfaceInput, root.edgeInput]
     }
 
-    mask: root.launcherOpen ? null : (root.showing ? root.barInput : root.edgeInput)
+    mask: root.launcherOpen ? null : (Core.Theme.i3 ? emptyInput : (root.showing ? root.barInput : root.edgeInput))
+
+    Region { id: emptyInput }
 
     readonly property bool modulePopupOpen: {
         const id = Core.PopupManager.current;
@@ -78,7 +81,7 @@ PanelWindow {
         return true;
     }
 
-    readonly property bool wantExpanded: !root.launcherOpen && ((root.autoReveal && (surfaceHover.hovered || edgeHover.hovered)) || root.modulePopupOpen)
+    readonly property bool wantExpanded: !Core.Theme.i3 && !root.launcherOpen && ((root.autoReveal && (surfaceHover.hovered || edgeHover.hovered)) || root.modulePopupOpen)
 
     property bool autoReveal: true
     property bool expanded: false
@@ -148,7 +151,7 @@ PanelWindow {
 
     readonly property bool modulesVisible: root.reveal > 0.012 && !root.launcherOpen
 
-    readonly property bool osd: Core.OsdController.active && !root.expanded && !root.launcherOpen
+    readonly property bool osd: !Core.Theme.i3 && Core.OsdController.active && !root.expanded && !root.launcherOpen
 
     property real osdMix: root.osd ? 1.0 : 0.0
 
@@ -163,7 +166,7 @@ PanelWindow {
         ? content.implicitWidth + (osdView.implicitWidth - content.implicitWidth) * root.osdMix
         : 0
 
-    readonly property bool popupShape: root.launcherOpen && !root.fromPill
+    readonly property bool popupShape: root.launcherOpen && (Core.Theme.i3 || !root.fromPill)
 
     readonly property real targetWidth: root.popupShape
         ? root.activeLauncher.cardWidth
@@ -173,7 +176,7 @@ PanelWindow {
 
     readonly property real targetRadius: root.popupShape ? Core.Theme.radiusLarge : Core.Theme.pillHeight / 2
 
-    readonly property int morphDuration: root.fromPill ? 0 : ((root.launcherOpen || root.closing) ? Core.Theme.barRevealDuration : 0)
+    readonly property int morphDuration: Core.Theme.i3 || root.fromPill ? 0 : ((root.launcherOpen || root.closing) ? Core.Theme.barRevealDuration : 0)
 
     Item {
         id: edge
@@ -194,7 +197,7 @@ PanelWindow {
 
         anchors.horizontalCenter: parent.horizontalCenter
 
-        y: parent.height - root.surfaceTop - height
+        y: Core.Theme.i3 ? (parent.height - height) / 2 : parent.height - root.surfaceTop - height
 
         readonly property bool showing: root.showing || root.launcherOpen
 
@@ -207,7 +210,7 @@ PanelWindow {
         color: surface.showing ? Core.Theme.surface : "transparent"
 
         border.width: 1
-        border.color: surface.showing ? Core.Theme.panelRim : "transparent"
+        border.color: surface.showing ? (Core.Theme.i3 ? "#4c7899" : Core.Theme.panelRim) : "transparent"
 
         antialiasing: true
 

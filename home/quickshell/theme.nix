@@ -1,9 +1,10 @@
-{ config, ... }:
+{ config, i3, ... }:
 let
   colors = config.lib.stylix.colors.withHashtag;
 in
 {
   xdg.configFile."shell/theme.json".text = builtins.toJSON {
+    inherit i3;
     mode = config.stylix.polarity;
 
     colors = {

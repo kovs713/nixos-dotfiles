@@ -40,15 +40,17 @@
         {
           hostname,
           variant,
+          i3 ? false,
         }:
         let
-          target = "${hostname}-${variant}";
+          target = "${hostname}-${if i3 then "i3" else variant}";
 
           specialArgs = {
             inherit
               system
               hostname
               variant
+              i3
 
               nixvim
               x
@@ -111,6 +113,16 @@
           hostname = "desktop";
           variant = "white";
         };
+        laptop-i3 = mkHost {
+          hostname = "laptop";
+          variant = "black";
+          i3 = true;
+        };
+        desktop-i3 = mkHost {
+          hostname = "desktop";
+          variant = "black";
+          i3 = true;
+        };
 
         installer = nixpkgs.lib.nixosSystem {
           system = "x86_64-linux";
@@ -151,6 +163,9 @@
 
     hyprland.url = "github:kovs713/Hyprland?ref=feat/omit-capture";
     hyprland.inputs.nixpkgs.follows = "nixpkgs";
+
+    hyprland-plugins.url = "github:hyprwm/hyprland-plugins/2e03a09a92ba8b0adcd2840a69d84ffc2174b886";
+    hyprland-plugins.inputs.hyprland.follows = "hyprland";
 
     voxtype.url = "github:peteonrails/voxtype/v1.0.1";
     voxtype.inputs.nixpkgs.follows = "nixpkgs";

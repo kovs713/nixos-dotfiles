@@ -7,9 +7,7 @@ bind("SUPER + E", hl.dsp.exec_cmd("nautilus"))
 bind("SUPER + C", hl.dsp.window.close())
 bind("SUPER + F", hl.dsp.window.float({ action = "toggle" }))
 bind("SUPER + P", hl.dsp.window.fullscreen({ action = "toggle" }))
-bind("SUPER + R", hl.dsp.layout("colresize +conf"))
 bind("SUPER + X", hl.dsp.exec_cmd("voxtype record toggle"))
-bind("SUPER + B", hl.dsp.exec_cmd("qs ipc call bar toggleAutoReveal"))
 bind("SUPER + V", hl.dsp.exec_cmd("qs ipc call clipboard toggle"))
 bind("SUPER + N", hl.dsp.exec_cmd("qs ipc call notes toggle"))
 bind("SUPER + SHIFT + N", hl.dsp.exec_cmd("qs ipc call nightlight toggle"))
@@ -24,6 +22,8 @@ bind("SUPER + Print", hl.dsp.exec_cmd("shot annotate"))
 bind("SUPER + SHIFT + Print", hl.dsp.exec_cmd("shot ocr"))
 bind("CTRL + Print", hl.dsp.exec_cmd("screenrec av"))
 bind("CTRL + ALT + Print", hl.dsp.exec_cmd("screenrec audio"))
+bind("SUPER + minus", hl.dsp.exec_cmd("backlight down"), { repeating = true })
+bind("SUPER + equal", hl.dsp.exec_cmd("backlight up"), { repeating = true })
 
 bind("SUPER + mouse:272", hl.dsp.window.drag())
 bind("SUPER + mouse:273", hl.dsp.window.resize())
@@ -88,7 +88,11 @@ hl.config({
 	},
 })
 
-dofile(os.getenv("HOME") .. "/.config/hypr/theme.lua")
+local i3 = dofile(os.getenv("HOME") .. "/.config/hypr/theme.lua")
+if not i3 then
+	bind("SUPER + R", hl.dsp.layout("colresize +conf"))
+	bind("SUPER + B", hl.dsp.exec_cmd("qs ipc call bar toggleAutoReveal"))
+end
 
 hl.workspace_rule({
 	workspace = "special:pocket",

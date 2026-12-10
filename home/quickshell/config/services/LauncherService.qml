@@ -7,63 +7,70 @@ import "../core" as Core
 QtObject {
     id: root
 
-    readonly property var actionRows: [{
-        "kind": "nightlight",
-        "category": "Screen",
-        "name": NightLightService.active ? "Night light: Off" : "Night light: On",
-        "subtitle": NightLightService.active
-            ? "Restore the native colour temperature"
-            : "Shift the display warmer"
-    }, {
-        "kind": "shell",
-        "category": "Screen",
-        "name": "Screenshot: annotate",
-        "subtitle": "Draw on the captured region",
-        "mdi": Core.Icons.camera,
-        "command": "shot annotate"
-    }, {
-        "kind": "shell",
-        "category": "Screen",
-        "name": "Screenshot: clipboard",
-        "subtitle": "Copy the captured region, no editor",
-        "mdi": Core.Icons.camera,
-        "command": "shot clipboard"
-    }, {
-        "kind": "shell",
-        "category": "Screen",
-        "name": "Screenshot: copy text",
-        "subtitle": "Recognize text from a selected region, locally",
-        "mdi": Core.Icons.camera,
-        "command": "shot ocr"
-    }, {
-        "kind": "shell",
-        "category": "Screen",
-        "name": "Colour picker",
-        "subtitle": "Pick a colour from the screen",
-        "mdi": Core.Icons.palette,
-        "command": "shot pick"
-    }, {
-        "kind": "shell",
-        "category": "Record",
-        "name": "Record: screen",
-        "subtitle": "Portal picks screen or window, silent. Run again to stop",
-        "mdi": Core.Icons.record,
-        "command": "screenrec none"
-    }, {
-        "kind": "shell",
-        "category": "Record",
-        "name": "Record: screen with audio",
-        "subtitle": "Portal picks screen or window, desktop audio. Run again to stop",
-        "mdi": Core.Icons.record,
-        "command": "screenrec audio"
-    }, {
-        "kind": "shell",
-        "category": "Record",
-        "name": "Record: screen with audio and mic",
-        "subtitle": "Portal picks screen or window, desktop audio and microphone. Run again to stop",
-        "mdi": Core.Icons.mic,
-        "command": "screenrec av"
-    }]
+    readonly property var actionRows: [
+        {
+            "kind": "nightlight",
+            "category": "Screen",
+            "name": NightLightService.active ? "Night light: Off" : "Night light: On",
+            "subtitle": NightLightService.active ? "Restore the native colour temperature" : "Shift the display warmer"
+        },
+        {
+            "kind": "shell",
+            "category": "Screen",
+            "name": "Screenshot: annotate",
+            "subtitle": "Draw on the captured region",
+            "mdi": Core.Icons.camera,
+            "command": "shot annotate"
+        },
+        {
+            "kind": "shell",
+            "category": "Screen",
+            "name": "Screenshot: clipboard",
+            "subtitle": "Copy the captured region, no editor",
+            "mdi": Core.Icons.camera,
+            "command": "shot clipboard"
+        },
+        {
+            "kind": "shell",
+            "category": "Screen",
+            "name": "Screenshot: copy text",
+            "subtitle": "Recognize text from a selected region, locally",
+            "mdi": Core.Icons.camera,
+            "command": "shot ocr"
+        },
+        {
+            "kind": "shell",
+            "category": "Screen",
+            "name": "Colour picker",
+            "subtitle": "Pick a colour from the screen",
+            "mdi": Core.Icons.palette,
+            "command": "shot pick"
+        },
+        {
+            "kind": "shell",
+            "category": "Record",
+            "name": "Record: screen",
+            "subtitle": "Portal picks screen or window, silent. Run again to stop",
+            "mdi": Core.Icons.record,
+            "command": "screenrec none"
+        },
+        {
+            "kind": "shell",
+            "category": "Record",
+            "name": "Record: screen with audio",
+            "subtitle": "Portal picks screen or window, desktop audio. Run again to stop",
+            "mdi": Core.Icons.record,
+            "command": "screenrec audio"
+        },
+        {
+            "kind": "shell",
+            "category": "Record",
+            "name": "Record: screen with audio and mic",
+            "subtitle": "Portal picks screen or window, desktop audio and microphone. Run again to stop",
+            "mdi": Core.Icons.mic,
+            "command": "screenrec av"
+        }
+    ]
 
     function appResult(entry) {
         return {
@@ -76,7 +83,6 @@ QtObject {
         };
     }
 
-    // ponytail: actions ranked on the same scale as apps, minus a penalty so
     // any app match always wins. Single list, single sort, no per-group buckets.
     readonly property int actionPenalty: 500
 
@@ -101,7 +107,6 @@ QtObject {
         return -1;
     }
 
-    // ponytail: pure Function() eval, guarded by a charset regex so it can only
     // ever do arithmetic — no identifiers, no calls. Swap for a real parser if
     // you ever want units, variables or functions.
     function evaluate(expr) {
@@ -129,13 +134,15 @@ QtObject {
             const expr = raw.slice(1).trim();
             const value = root.evaluate(expr);
 
-            return [{
-                "kind": "calc",
-                "category": "Calc",
-                "name": value === null ? "= " + expr : value,
-                "subtitle": value === null ? "Invalid expression" : expr,
-                "mdi": Core.Icons.terminal
-            }];
+            return [
+                {
+                    "kind": "calc",
+                    "category": "Calc",
+                    "name": value === null ? "= " + expr : value,
+                    "subtitle": value === null ? "Invalid expression" : expr,
+                    "mdi": Core.Icons.terminal
+                }
+            ];
         }
 
         const commandOnly = raw.indexOf(">") === 0;
@@ -145,7 +152,11 @@ QtObject {
         let order = 0;
 
         function offer(row, score) {
-            scored.push({ "row": row, "score": score, "index": order++ });
+            scored.push({
+                "row": row,
+                "score": score,
+                "index": order++
+            });
         }
 
         if (!commandOnly) {

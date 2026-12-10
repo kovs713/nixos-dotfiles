@@ -7,8 +7,9 @@ import test from 'node:test';
 
 const exec = promisify(execFile);
 
-for (const variant of ['black', 'white']) {
-    test(`QML list interactions (${variant})`, async () => {
+for (const profile of ['black', 'white', 'i3']) {
+    test(`QML list interactions (${profile})`, async () => {
+        const variant = profile === 'i3' ? 'black' : profile;
         const dir = await mkdtemp(join(process.env.TMPDIR || tmpdir(), 'list-test-'));
         try {
             const core = join(dir, 'config/core');
@@ -17,7 +18,7 @@ for (const variant of ['black', 'white']) {
             await mkdir(join(dir, 'tests'));
             const scheme = await readFile(new URL(`../../themed/schemes/${variant}.nix`, import.meta.url), 'utf8');
             const color = base => '#' + scheme.match(new RegExp(`${base} = "([0-9a-fA-F]+)"`))[1];
-            const data = { mode: variant === 'black' ? 'dark' : 'light', colors: {
+            const data = { i3: profile === 'i3', mode: variant === 'black' ? 'dark' : 'light', colors: {
                 background: color('base00'), surface: color('base01'), surfaceHover: color('base02'),
             } };
             // Quickshell plugins are embedded in qs; isolate rendering from its services.

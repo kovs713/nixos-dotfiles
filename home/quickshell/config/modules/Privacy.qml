@@ -45,7 +45,7 @@ PanelWindow {
         width: row.implicitWidth + 20
         height: 24
 
-        radius: height / 2
+        radius: Core.Theme.i3 ? 0 : height / 2
 
         color: Qt.rgba(Core.Theme.background.r, Core.Theme.background.g, Core.Theme.background.b, 0.88)
 

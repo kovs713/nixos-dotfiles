@@ -82,7 +82,6 @@
     kubectl
     k9s
 
-    zed-editor
     nixvim
     x
   ];

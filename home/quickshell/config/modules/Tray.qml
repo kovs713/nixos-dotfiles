@@ -40,16 +40,16 @@ Item {
 
                 required property var modelData
 
-                visible: !root.isHidden(modelData)
+                visible: Core.Theme.i3 || !root.isHidden(modelData)
 
-                implicitWidth: visible ? 26 : 0
+                implicitWidth: visible ? (Core.Theme.i3 ? root.height : 26) : 0
 
-                implicitHeight: Core.Theme.moduleHeight
+                implicitHeight: root.height
 
                 Rectangle {
                     anchors.fill: parent
 
-                    radius: 14
+                    radius: Core.Theme.i3 ? 0 : 14
 
                     color: mouse.containsMouse ? Core.Theme.surfaceHover : "transparent"
 

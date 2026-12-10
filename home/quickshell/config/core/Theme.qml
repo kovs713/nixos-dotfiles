@@ -36,11 +36,13 @@ QtObject {
 
     readonly property var colors: data.colors || ({})
 
+    readonly property bool i3: data.i3 === true
+
     readonly property color background: colors.background || "#000000"
 
-    readonly property color surface: colors.surface || "#1c1c1c"
+    readonly property color surface: i3 ? "#222222" : (colors.surface || "#1c1c1c")
 
-    readonly property color surfaceHover: colors.surfaceHover || "#303030"
+    readonly property color surfaceHover: i3 ? "#285577" : (colors.surfaceHover || "#303030")
 
     readonly property color border: colors.border || "#303030"
 
@@ -58,7 +60,7 @@ QtObject {
 
     readonly property color textMuted: colors.textMuted || "#707070"
 
-    readonly property color accent: colors.accent || "#d70000"
+    readonly property color accent: i3 ? "#81a2be" : (colors.accent || "#d70000")
 
     readonly property color accentHover: colors.accentHover || "#d70000"
 
@@ -86,11 +88,11 @@ QtObject {
 
     readonly property int borderWidth: 0
 
-    readonly property int radius: 10
+    readonly property int radius: i3 ? 0 : 10
 
-    readonly property int radiusSmall: 6
+    readonly property int radiusSmall: i3 ? 0 : 6
 
-    readonly property int radiusLarge: 18
+    readonly property int radiusLarge: i3 ? 0 : 18
 
     readonly property int iconSize: 16
 
@@ -112,13 +114,13 @@ QtObject {
 
     readonly property int radiusMenu: radiusLarge
 
-    readonly property int radiusRow: radius + 2
+    readonly property int radiusRow: i3 ? 0 : radius + 2
 
     readonly property int padding: 10
 
     readonly property int spacing: 6
 
-    readonly property string fontFamily: fonts.interface || "Inter"
+    readonly property string fontFamily: i3 ? fontMono : (fonts.interface || "Inter")
     readonly property string fontMono: fonts.terminal || "CaskaydiaMono Nerd Font"
 
     readonly property string iconFont: fonts.terminal || "CaskaydiaMono Nerd Font"

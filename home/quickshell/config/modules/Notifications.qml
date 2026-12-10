@@ -259,7 +259,7 @@ PanelWindow {
 
                     height: implicitHeight
 
-                    radius: 16
+                    radius: Core.Theme.i3 ? 0 : 16
 
                     clip: true
 
@@ -322,7 +322,7 @@ PanelWindow {
                             Layout.preferredWidth: 38
                             Layout.preferredHeight: 38
 
-                            radius: 11
+                            radius: Core.Theme.i3 ? 0 : 11
 
                             color: Core.Theme.surface
 
@@ -464,7 +464,7 @@ PanelWindow {
                             width: 28
                             height: 28
 
-                            radius: 9
+                            radius: Core.Theme.i3 ? 0 : 9
 
                             color: closeMouse.containsMouse ? Core.Theme.surfaceHover : "transparent"
 

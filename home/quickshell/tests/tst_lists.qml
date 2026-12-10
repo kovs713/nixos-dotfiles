@@ -123,6 +123,10 @@ TestCase {
         verify(second.color.a > 0, "Only the row under the pointer is hovered");
     }
 
+    function test_profileGeometry() {
+        compare(first.radius, Core.Theme.data.i3 ? 0 : 12);
+    }
+
     function test_activationAndContextMenu() {
         activation.clear();
         context.clear();

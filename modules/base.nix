@@ -76,6 +76,7 @@
       /run/current-system/sw/bin/nixos-rebuild test *, \
       /run/current-system/sw/bin/nix store gc, \
       /run/current-system/sw/bin/nix store gc *, \
+      /run/current-system/sw/bin/nix-collect-garbage --delete-old, \
       /run/current-system/sw/bin/nix store optimise, \
       /run/current-system/sw/bin/nix store optimise *, \
       /run/current-system/sw/bin/nix store verify, \

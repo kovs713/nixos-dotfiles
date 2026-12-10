@@ -98,7 +98,6 @@ ddc_stale() {
     return 1
 }
 
-# ponytail: every cached bus gets the same percent, which is what a plain
 # `ddcutil setvcp` (no --bus) did before. Per-bus values when a second monitor
 # wants a different one.
 ddc_set() {
