@@ -90,7 +90,7 @@ func TestRebuildLimits(t *testing.T) {
 				"--user", "--unit=x-rebuild", "--collect", "--wait", "--pipe",
 				"--property=MemoryHigh=4G", "--property=MemoryMax=6G",
 				"sudo", "-n", "nixos-rebuild", action,
-				"--max-jobs", "1", "--cores", "2", "--flake", DOTFILES_PATH + "#" + target,
+				"--max-jobs", "1", "--cores", "2", "--flake", dotfilePath + "#" + target,
 			}
 			if string(got) != strings.Join(want, "\n")+"\n" {
 				t.Fatalf("%s %s: unexpected command: %s", action, target, got)

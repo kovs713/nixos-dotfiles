@@ -78,4 +78,13 @@ in
       allowedSigners = "kovs713@ovsyannikov.k.k@gmail.com namespaces=\"git\" ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAwMk8AqJNeWl7haZKq/mYXigjYQmQJ/OgYVaK2bDcX5";
     };
   };
+
+  programs.gh = {
+    enable = true;
+    gitCredentialHelper.enable = true;
+
+    settings = {
+      git_protocol = "ssh";
+    };
+  };
 }

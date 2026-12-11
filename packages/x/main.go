@@ -8,8 +8,8 @@ import (
 )
 
 const (
-	TARGET_FILE   = "/etc/x/target"
-	DOTFILES_PATH = "/home/kovs/dotfiles"
+	targetFile  = "/etc/x/target"
+	dotfilePath = "/home/kovs/dotfiles"
 )
 
 func printUsage() {
@@ -36,18 +36,18 @@ func flip(target string) string {
 }
 
 func liveTarget() string {
-	raw, err := os.ReadFile(TARGET_FILE)
+	raw, err := os.ReadFile(targetFile)
 	if err != nil {
 		fmt.Fprintf(os.Stderr,
 			`x: %s: %v no switch has run yet; start with:
 				sudo nixos-rebuild switch --flake %s#laptop-black`,
-			TARGET_FILE, err, DOTFILES_PATH)
+			targetFile, err, dotfilePath)
 		os.Exit(1)
 	}
 
 	target := strings.TrimSpace(string(raw))
 	if target == "" {
-		fmt.Fprintf(os.Stderr, "x: %s is empty\n", TARGET_FILE)
+		fmt.Fprintf(os.Stderr, "x: %s is empty\n", targetFile)
 		os.Exit(1)
 	}
 
@@ -68,7 +68,8 @@ func rebuild(action, target string) {
 		"systemd-run", "--user", "--unit=x-rebuild", "--collect", "--wait", "--pipe",
 		"--property=MemoryHigh=4G", "--property=MemoryMax=6G",
 		"sudo", "-n", "nixos-rebuild", action,
-		"--max-jobs", "1", "--cores", "2", "--flake", DOTFILES_PATH+"#"+target,
+
+		"--max-jobs", "1", "--cores", "2", "--flake", dotfilePath+"#"+target,
 	)
 }
 
@@ -116,14 +117,14 @@ func main() {
 				"flake",
 				"update",
 				"--flake",
-				DOTFILES_PATH,
+				dotfilePath,
 			}, args[1:]...)...,
 		)
 
 	case "ch":
 		run(
 			"bash",
-			DOTFILES_PATH+"/packages/x/check.sh",
+			dotfilePath+"/packages/x/check.sh",
 			liveTarget(),
 		)
 
