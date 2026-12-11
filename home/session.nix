@@ -1,4 +1,9 @@
-{ pkgs, ... }:
+{
+  pkgs,
+  lib,
+  i3,
+  ...
+}:
 {
   home.username = "kovs";
   home.homeDirectory = "/home/kovs";
@@ -34,6 +39,9 @@
     CLUTTER_BACKEND = "wayland";
 
     GDK_BACKEND = "wayland";
+  }
+  // lib.optionalAttrs i3 {
+    NVIM_COLORSCHEME = "gruber-darker";
   };
 
   programs.home-manager.enable = true;

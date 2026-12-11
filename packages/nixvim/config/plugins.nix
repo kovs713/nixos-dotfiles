@@ -619,6 +619,7 @@
     [
       vim-tpipeline
       snacks-nvim
+      gruber-darker-nvim
     ]
 
     ++ [

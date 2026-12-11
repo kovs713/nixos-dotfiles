@@ -22,6 +22,14 @@
 
   version.enableNixpkgsReleaseCheck = false;
   colorscheme = "monochrome";
+
+  # The i3 profile exports its exact Gruber Darker theme; other profiles keep
+  # the monochrome scheme.
+  extraConfigLuaPost = ''
+    local scheme = vim.env.NVIM_COLORSCHEME
+    if scheme and scheme ~= "" then vim.cmd.colorscheme(scheme) end
+  '';
+
   viAlias = true;
   vimAlias = true;
   withRuby = false;
