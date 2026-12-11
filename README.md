@@ -1,7 +1,7 @@
 # nixos dotfiles ❄️
 
 my machines, one flake. nixos + hyprland + quickshell, laptop and desktop
-running the same config, black and white themes.
+running the same config, black/white and i3 themes.
 
 | | |
 |---|---|
@@ -23,5 +23,7 @@ packages/      nixvim, x
 
 outputs are `{laptop,desktop}-{black,white,i3}`, theme in the name. switch with
 `x theme`. `x ch` runs the checks. keyboard is in [keyboard/](keyboard).
+
+![preview](preview.png)
 
 > steal whatever, no attribution needed
