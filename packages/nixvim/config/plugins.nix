@@ -8,7 +8,7 @@
     render-markdown = {
       enable = true;
       settings = {
-        ft = [ "markdown" ];
+        file_types = [ "markdown" ];
         heading = {
           sign = false;
           icons = [
@@ -28,7 +28,6 @@
         bullet.enabled = true;
         checkbox = {
           enabled = true;
-          position = "inline";
           unchecked = {
             icon = "   󰄱 ";
             highlight = "RenderMarkdownUnchecked";
