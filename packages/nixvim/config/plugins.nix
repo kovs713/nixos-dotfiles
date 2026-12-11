@@ -98,24 +98,6 @@
       settings.pre_hook.__raw = "require('ts_context_commentstring.integrations.comment_nvim').create_pre_hook()";
     };
     bullets.enable = true;
-    marks = {
-      enable = true;
-      settings = {
-        default_mappings = true;
-        builtin_marks = [
-          "."
-          "<"
-          ">"
-          "^"
-        ];
-        cyclic = true;
-        force_write_shada = false;
-        refresh_interval = 250;
-        excluded_filetypes = { };
-        excluded_buftypes = { };
-        mappings = { };
-      };
-    };
 
     # formatting / lint
     conform-nvim = {
@@ -159,7 +141,11 @@
         formatters = {
           bun = {
             command = "bun";
-            args = [ "fmt" "--stdin-filepath" "$FILENAME" ];
+            args = [
+              "fmt"
+              "--stdin-filepath"
+              "$FILENAME"
+            ];
           };
 
           prettier = {
@@ -598,12 +584,7 @@
             "path"
             "snippets"
             "buffer"
-            "org"
           ];
-          providers.org = {
-            name = "Org";
-            module = "org.completion.blink";
-          };
         };
         snippets.preset = "luasnip";
         fuzzy.implementation = "lua";
@@ -623,18 +604,6 @@
     ]
 
     ++ [
-      (pkgs.vimUtils.buildVimPlugin {
-        pname = "org.nvim";
-        version = "2.3.1";
-        nvimRequireCheck = "org";
-        src = pkgs.fetchFromGitHub {
-          owner = "xheisenbugx";
-          repo = "org.nvim";
-          rev = "25b544bbc374e5893dbd7fc8c49ea2b29f9c91b7";
-          hash = "sha256-l1//Mwd+kotPHQN7j9hZpOaqpms+mczn4jvpfLmSnqM=";
-        };
-      })
-
       (pkgs.vimUtils.buildVimPlugin {
         pname = "auto-gnome-theme";
         version = "2025-12-02";

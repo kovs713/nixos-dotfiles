@@ -1,6 +1,6 @@
-{ inputs, system, ... }:
+{ pkgs, ... }:
 {
-  home.packages = [ inputs.brave-previews.packages.${system}.brave-stable ];
+  home.packages = [ pkgs.brave-stable ];
 
   programs.obsidian = {
     enable = true;

@@ -5,14 +5,6 @@
     deprecation_warnings = false;
     skip_ts_context_commentstring_module = true;
 
-    # vim-tpipeline otherwise replaces tmux `status-right` with its own
-    # bridge file (autoload/tpipeline.vim, g:tpipeline_embedopts), and the
-    # right half of that is the part of our stl after `%=` — which
-    # mini.statusline has no section for, so it renders empty and the
-    # keymap indicator in the tmux bar disappears while nvim runs.
-    # With split=0 the left bridge carries the whole stl and tmux's own
-    # status-right is left alone, so windows, vim status and locale stay
-    # on one bar.
     tpipeline_split = 0;
   };
 

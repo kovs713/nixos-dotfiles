@@ -1,6 +1,6 @@
-{ pkgs, lib, ... }:
+{ pkgs, lib, inputs, system, ... }:
 let
-  photocraft = pkgs.callPackage ../../packages/photocraft { };
+  photocraft = inputs.artcraft.packages.${system}.photocraft;
 in
 {
   imports = [

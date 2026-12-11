@@ -56,6 +56,26 @@
         "type": "github"
       }
     },
+    "artcraft": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1796659128,
+        "narHash": "sha256-XVjMqXasZOGvx2tLls8qkDjEJZ6GG7szdA9/lt2n52c=",
+        "owner": "ipeglin",
+        "repo": "artcraft-nix",
+        "rev": "5a9e82bbb96bd143987ec5b39392f94b9fab3e85",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipeglin",
+        "repo": "artcraft-nix",
+        "type": "github"
+      }
+    },
     "base16": {
       "inputs": {
         "fromYaml": "fromYaml"
@@ -848,6 +868,7 @@
     "root": {
       "inputs": {
         "agenix": "agenix",
+        "artcraft": "artcraft",
         "brave-previews": "brave-previews",
         "curseforge": "curseforge",
         "home-manager": "home-manager_2",

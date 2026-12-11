@@ -69,6 +69,13 @@
                 (final: prev: {
                   zen-browser = inputs.zen-browser.packages.${system}.default;
                 })
+                inputs.brave-previews.overlays.default
+                # brave-previews still reads the deprecated xorg.libxcb alias
+                (final: prev: {
+                  xorg = prev.xorg // {
+                    libxcb = prev.libxcb;
+                  };
+                })
               ];
             }
 
@@ -144,6 +151,9 @@
     quickshell.inputs.nixpkgs.follows = "nixpkgs";
 
     nixpkgs-opencode.url = "github:nixos/nixpkgs/nixos-unstable";
+
+    artcraft.url = "github:ipeglin/artcraft-nix";
+    artcraft.inputs.nixpkgs.follows = "nixpkgs";
 
     curseforge.url = "github:Adamekka/nur-packages";
     curseforge.inputs.nixpkgs.follows = "nixpkgs";

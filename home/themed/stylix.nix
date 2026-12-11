@@ -19,6 +19,7 @@ in
 
   stylix = {
     enable = true;
+    enableReleaseChecks = false;
     overlays.enable = false;
 
     base16Scheme = scheme;
