@@ -27,3 +27,31 @@ vim.opt.langmap = "ёй,цw,уe,кr,еt,нy,гu,шi,щo,зp,х[,ъ],"
 	.. 'ФA,ЫS,ВD,АF,ПG,РH,ОJ,ЛK,ДL,Ж\\:,Э",'
 	.. "ЯZ,ЧX,СC,МV,ИB,ТN,ЬM,Ё~"
 vim.cmd("let g:netrw_liststyle = 3")
+
+vim.opt.guicursor = "n-c:block-Cursor,v:block-CursorVisual,i:block-CursorInsert,r:block-CursorReplace"
+-- Variants are derived from the active theme's Cursor color, not hardcoded.
+-- Themes (e.g. gruber-darker) overwrite 'guicursor' themselves, so re-set it too.
+local function mix(a, b, t)
+	local f = function(x, y)
+		return math.floor(x + (y - x) * t + 0.5)
+	end
+	local ar, ag, ab = bit.band(bit.rshift(a, 16), 255), bit.band(bit.rshift(a, 8), 255), bit.band(a, 255)
+	local br, bg, bb = bit.band(bit.rshift(b, 16), 255), bit.band(bit.rshift(b, 8), 255), bit.band(b, 255)
+	return bit.bor(bit.lshift(f(ar, br), 16), bit.lshift(f(ag, bg), 8), f(ab, bb))
+end
+local function cursor_hl()
+	vim.opt.guicursor = "n-c:block-Cursor,v:block-CursorVisual,i:block-CursorInsert,r:block-CursorReplace"
+	local base = vim.api.nvim_get_hl(0, { name = "Cursor" }).bg
+	local normal = vim.api.nvim_get_hl(0, { name = "Normal" })
+	base = base or normal.fg
+	local bg = normal.bg or base
+	if not base then
+		return
+	end
+	local err = vim.api.nvim_get_hl(0, { name = "ErrorMsg" }).bg or bg
+	vim.api.nvim_set_hl(0, "CursorInsert", { bg = mix(base, bg, 0.45) })
+	vim.api.nvim_set_hl(0, "CursorReplace", { bg = mix(base, err, 0.5) })
+	vim.api.nvim_set_hl(0, "CursorVisual", { bg = mix(base, normal.fg or base, 0.4) })
+end
+cursor_hl()
+vim.api.nvim_create_autocmd("ColorScheme", { callback = cursor_hl })

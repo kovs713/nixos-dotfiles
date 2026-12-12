@@ -42,6 +42,7 @@
   }
   // lib.optionalAttrs i3 {
     NVIM_COLORSCHEME = "gruber-darker";
+    # NVIM_COLORSCHEME = "bathory";
   };
 
   programs.home-manager.enable = true;

@@ -9,8 +9,6 @@
     enable = true;
     settings.config-file = "${config.xdg.configHome}/ghostty/live.conf";
 
-    # Exact iTerm2 Gruber Darker palette for the i3 profile; stylix keeps the
-    # rest of the system black.
     settings.theme = lib.mkIf i3 (lib.mkForce "Gruber Darker");
   };
 

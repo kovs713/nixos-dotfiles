@@ -2,10 +2,11 @@
   pkgs,
   inputs,
   variant,
+  i3,
   ...
 }:
 let
-  scheme = import ./schemes/${variant}.nix;
+  scheme = import ./schemes/${if i3 then "black-metal-bathory" else variant}.nix;
 
   polarity =
     {
@@ -35,10 +36,17 @@ in
         package = pkgs.merriweather;
         name = "Merriweather";
       };
-      monospace = {
-        package = pkgs.nerd-fonts.caskaydia-mono;
-        name = "CaskaydiaMono Nerd Font";
-      };
+      monospace =
+        if i3 then
+          {
+            package = pkgs.terminus_font_ttf;
+            name = "Terminus (TTF)";
+          }
+        else
+          {
+            package = pkgs.nerd-fonts.caskaydia-mono;
+            name = "CaskaydiaMono Nerd Font";
+          };
       emoji = {
         package = pkgs.twitter-color-emoji;
         name = "Twitter Color Emoji";

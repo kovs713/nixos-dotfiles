@@ -305,7 +305,7 @@ link("DiagnosticSignInfo", "DiagnosticInfo")
 link("DiagnosticSignHint", "DiagnosticHint")
 link("DiagnosticSignOk", "DiagnosticOk")
 
--- CURSOR
+-- CURSOR (mode colors live in kovs/display.lua, theme-independent)
 hi("Cursor", { guibg = palette.cursor })
 
 -- SIGN COLUMN

@@ -601,6 +601,7 @@
       vim-tpipeline
       snacks-nvim
       gruber-darker-nvim
+      # black-metal-theme-neovim
     ]
 
     ++ [
