@@ -67,16 +67,16 @@
     checkstyle
 
     # native build deps
-    age
-    gcc
-    gnumake
-    pkg-config
-    libpulseaudio
-    gtk4
-    gtk4-layer-shell
     qt6.qtdeclarative
     qt6.qtpositioning
+    gtk4-layer-shell
+    libpulseaudio
     qt6.qt5compat
+    pkg-config
+    gnumake
+    gtk4
+    age
+    gcc
 
     (lib.lowPrio minikube) # bundles its own kubectl
     kubectl

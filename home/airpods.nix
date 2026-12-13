@@ -1,7 +1,9 @@
-{ lib, pkgs, ... }:
+{ lib, pkgs, inputs, ... }:
 
 let
-  librepods = pkgs.callPackage ../packages/librepods { };
+  librepods = pkgs.callPackage ../packages/librepods {
+    src = inputs.librepods-src;
+  };
 in
 {
   home.packages = [ librepods ];

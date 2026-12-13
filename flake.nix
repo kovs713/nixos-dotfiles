@@ -182,8 +182,14 @@
 
     agenix.url = "github:Mic92/agenix";
     agenix.inputs.nixpkgs.follows = "nixpkgs";
+    agenix.inputs.home-manager.follows = "home-manager";
 
     zapret-discord-youtube.url = "github:kartavkun/zapret-discord-youtube";
     zapret-discord-youtube.inputs.nixpkgs.follows = "nixpkgs";
+
+    librepods-src = {
+      url = "github:harveywuk/librepods";
+      flake = false;
+    };
   };
 }

@@ -23,8 +23,8 @@
       cliphist
 
       brightnessctl
-      ddcutil
       hyprsunset
+      ddcutil
 
       netcat-openbsd
     ]

@@ -1,4 +1,10 @@
-{ pkgs, lib, inputs, system, ... }:
+{
+  pkgs,
+  lib,
+  inputs,
+  system,
+  ...
+}:
 let
   photocraft = inputs.artcraft.packages.${system}.photocraft;
 in
@@ -10,21 +16,24 @@ in
   home.packages =
     with pkgs;
     [
-      ayugram-desktop
+      # applications
       (discord.override { withVencord = true; })
-      photocraft
+      ayugram-desktop
+      qbittorrent
       obsidian
-      dstask
+      throne
+
+      # gui utils
+      photocraft
+      pinta
       anki
       kid3
       vial
-      qbittorrent
-      throne
-      pinta
 
-      # cli
+      # cli utils
       bitwarden-cli
       ripgrep
+      dstask
       ffmpeg
       yt-dlp
       nitch
@@ -43,6 +52,12 @@ in
       pavucontrol
       mpv
       imv
+
+      # libreoffice
+      hunspellDicts.ru_RU
+      hunspellDicts.en_US
+      hunspell
+      libreoffice
     ]
     # shell scripts from ./scripts, installed by name
     ++ (map (script: pkgs.writeShellScriptBin script (builtins.readFile "${../scripts}/${script}")) (

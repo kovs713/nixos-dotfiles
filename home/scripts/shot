@@ -1,12 +1,24 @@
 #!/usr/bin/env bash
-# Screenshot and colour picker, shared by the Hyprland binds and the launcher.
-# Interactive: hyprshot and hyprpicker own the region/cursor grab themselves.
-set -u
+set -euo pipefail
 
 case "${1:-}" in
-    annotate) hyprshot -m region -z --raw | satty --filename - ;;
-    clipboard) exec hyprshot -m region -z --clipboard-only ;;
-    ocr) set -o pipefail; hyprshot -m region -z --raw | tesseract stdin stdout -l eng+rus 2>/dev/null | wl-copy && notify-send -a Shell "Text copied" "Recognized text copied to clipboard" ;;
-    pick) exec hyprpicker -a ;;
-    *) echo "usage: shot [annotate|clipboard|ocr|pick]" >&2; exit 2 ;;
+  annotate)
+    hyprshot -m region -z --raw | satty --filename -
+    ;;
+  clipboard)
+    exec hyprshot -m region -z --clipboard-only
+    ;;
+  ocr)
+    hyprshot -m region -z --raw \
+      | tesseract stdin stdout -l eng+rus 2>/dev/null \
+      | wl-copy
+    notify-send -a Shell "Text copied" "Recognized text copied to clipboard"
+    ;;
+  pick)
+    exec hyprpicker -a
+    ;;
+  *)
+    echo "Usage: $(basename "$0") [annotate|clipboard|ocr|pick]" >&2
+    exit 2
+    ;;
 esac

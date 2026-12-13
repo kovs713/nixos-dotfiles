@@ -1,9 +1,10 @@
-# librepods: the AirPods daemon, vendored because nothing packaged will do.
+# librepods: the patched AirPods daemon the panel needs.
 #
 # nixpkgs carries librepods 0.2.5, which has no state file, no `status` verb,
 # none of the `ca:`/`onebud:`/`adaptive:` verbs and no AirPods Pro 3 model map, so
-# a panel cannot read it. This is a modified copy of the same upstream `linux/`
-# subtree; src/UPSTREAM.md has the fork point and the diff.
+# a panel cannot read it. harveywuk/librepods is the Linux daemon plus those
+# patches; its UPSTREAM.md has the fork point and the diff. The source is a
+# flake input, so `nix flake update librepods-src` moves the pin in flake.lock.
 {
   lib,
   stdenv,
@@ -13,13 +14,14 @@
   libpulseaudio,
   openssl,
   qt6,
+  src,
 }:
 
 stdenv.mkDerivation {
   pname = "librepods";
-  version = "1.0.0-fork";
+  version = "unstable";
 
-  src = ./src;
+  inherit src;
 
   nativeBuildInputs = [
     cmake
