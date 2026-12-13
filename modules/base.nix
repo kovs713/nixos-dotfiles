@@ -46,11 +46,13 @@
   nix.settings = {
     auto-optimise-store = true;
     max-jobs = 1;
-    cores = 2;
+    cores = 8;
 
     substituters = [
       "https://cache.nixos.org/"
+      "file:///games/nix-cache"
     ];
+    require-sigs = false; # local file:// cache has no signatures
     experimental-features = [
       "nix-command"
       "flakes"
@@ -59,7 +61,7 @@
 
   systemd.services.nix-daemon.serviceConfig = {
     MemoryHigh = "4G";
-    MemoryMax = "6G";
+    MemoryMax = "10G";
   };
 
   services.udev.extraRules = ''

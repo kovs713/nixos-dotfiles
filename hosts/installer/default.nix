@@ -24,7 +24,14 @@
     disko
   ];
 
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings = {
+    experimental-features = [ "nix-command" "flakes" ];
+    substituters = [
+      "https://cache.nixos.org/"
+      "file:///games/nix-cache"
+    ];
+    require-sigs = false;
+  };
 
   # Whole dotfiles tree available in the live system at /etc/nixos-dotfiles.
   environment.etc."nixos-dotfiles".source = ../../.;
@@ -51,9 +58,10 @@
       read -r -p "type YES to continue: " ans
       [ "$ans" = YES ] || exit 1
 
-      mkdir -p /backup
+      mkdir -p /backup /games
       mountpoint -q /backup || mount -t ntfs3 -o uid=1000,gid=100 \
         UUID=0C6711E40C6711E4 /backup
+      mountpoint -q /games || mount -L games /games
       [ -f "$BK/home.tar.zst" ] || { echo "no backup at $BK"; exit 1; }
 
       umount -R /mnt 2>/dev/null || true
