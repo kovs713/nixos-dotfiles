@@ -42,6 +42,17 @@
     ];
   };
 
+  # 400G btrfs slice of the 2TB WD: Steam library + local nix binary cache
+  fileSystems."/games" = {
+    device = "/dev/disk/by-uuid/16b511fe-0a57-49f0-8853-4957c78ca2fe";
+    fsType = "btrfs";
+    options = [
+      "nofail"
+      "x-systemd.automount"
+      "compress=zstd"
+    ];
+  };
+
   # Kingston 480GB SSD, shared by game launchers and standalone games
   # fileSystems."/mnt/games" = {
   #   device = "/dev/disk/by-id/ata-KINGSTON_SA400S37480G_50026B7383076C70-part1";
