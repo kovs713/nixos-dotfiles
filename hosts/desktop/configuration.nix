@@ -2,6 +2,7 @@
 {
   programs.steam = {
     enable = true;
+    package = pkgs.steamWithMillennium;
     extraCompatPackages = [ pkgs.proton-ge-bin ];
     remotePlay.openFirewall = false;
     dedicatedServer.openFirewall = false;
@@ -53,6 +54,12 @@
       "compress=zstd"
     ];
   };
+
+  # Steam library dir, user-writable; add it once in Steam → Settings → Storage
+  systemd.tmpfiles.rules = [
+    "d /games/SteamLibrary 0755 1000 100 -"
+  ];
+
 
   # Kingston 480GB SSD, shared by game launchers and standalone games
   # fileSystems."/mnt/games" = {

@@ -75,7 +75,7 @@
       mkdir -p "$H"
       tar -xzf "$BK/critical-keys.tar.gz" -C "$H"
       chown -R 1000:1000 "$H"
-      chmod 600 "$H/.config/agenix/id_ed25519" "$H/.ssh/id_ed25519"
+      chmod 600 "$H/.config/agenix/id_ed25519"
 
       nixos-generate-config --root /mnt
       cp /mnt/etc/nixos/hardware-configuration.nix \
