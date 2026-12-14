@@ -40,12 +40,6 @@
       action = "<C-d>zz";
     }
     {
-      mode = "t";
-      key = "<C-m>";
-      action = "<C-\\><C-n>";
-      options.desc = "Leave terminal mode";
-    }
-    {
       mode = "n";
       key = "<C-u>";
       action = "<C-u>zz";
