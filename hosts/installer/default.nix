@@ -50,7 +50,8 @@
       H=/mnt/home/kovs
 
       rm -rf "$DOT"
-      cp -r /etc/nixos-dotfiles "$DOT"
+      mkdir -p "$DOT"
+      cp -aL /etc/nixos-dotfiles/. "$DOT/"
       chmod -R u+w "$DOT"
 
       echo "!!! This WIPES /dev/disk/by-id/ata-KINGSTON_SA400S37480G_50026B7383076C70 (400G)"
@@ -61,7 +62,9 @@
       mkdir -p /backup /games
       mountpoint -q /backup || mount -t ntfs3 -o uid=1000,gid=100 \
         UUID=0C6711E40C6711E4 /backup
-      mountpoint -q /games || mount -L games /games
+      # by UUID, not label: the wiped Kingston still holds a 16M btrfs stub labelled "games"
+      mountpoint -q /games || mount -o subvol=@games \
+        UUID=16b511fe-0a57-49f0-8853-4957c78ca2fe /games
       [ -f "$BK/home.tar.zst" ] || { echo "no backup at $BK"; exit 1; }
 
       umount -R /mnt 2>/dev/null || true
@@ -83,6 +86,13 @@
       # Home after install: activation already laid down its symlinks.
       tar --zstd -xf "$BK/home.tar.zst" -C "$H"
       chown -R 1000:1000 "$H"
+
+      # The restored home carried the old disk's generated hardware config;
+      # put this disk's (freshly generated, not hand-written) one in place so
+      # the first `nixos-rebuild switch` does not revert fstab to the old disk.
+      cp /mnt/etc/nixos/hardware-configuration.nix \
+         "$H/dotfiles/hosts/desktop/hardware-configuration.nix"
+      chown 1000:1000 "$H/dotfiles/hosts/desktop/hardware-configuration.nix"
 
       rsync -a --info=progress2 "$BK/projects/" "$H/Projects/"
       chown -R 1000:1000 "$H/Projects"

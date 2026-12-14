@@ -101,7 +101,8 @@ QtObject {
             return 200;
         if (hay.indexOf(query) >= 0)
             return 140;
-        if (Core.Fuzzy.subsequence(hay, query))
+        // name only: scattered letters over the subtitle match anything ("reboot" hit "Screenshot: clipboard")
+        if (Core.Fuzzy.subsequence(name, query))
             return 60;
 
         return -1;

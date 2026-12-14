@@ -47,6 +47,7 @@
     device = "/dev/disk/by-uuid/16b511fe-0a57-49f0-8853-4957c78ca2fe";
     fsType = "btrfs";
     options = [
+      "subvol=@games"
       "nofail"
       "x-systemd.automount"
       "compress=zstd"

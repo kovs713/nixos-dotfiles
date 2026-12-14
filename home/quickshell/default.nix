@@ -49,9 +49,10 @@
     SystemdService=quickshell.service
   '';
 
-  home.activation.hyprsunset = ''
-    ${pkgs.systemd}/bin/systemctl --user enable hyprsunset.service
-  '';
+  # Declarative enable: `systemctl --user enable` in an activation step aborts
+  # boot-time home-manager activation (no user bus) before linkGeneration runs.
+  xdg.configFile."systemd/user/graphical-session.target.wants/hyprsunset.service".source =
+    "${pkgs.hyprsunset}/share/systemd/user/hyprsunset.service";
 
   systemd.user.services.quickshell = {
     Unit = {
