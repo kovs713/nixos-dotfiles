@@ -50,7 +50,7 @@
     options = [
       "subvol=@games"
       "nofail"
-      "x-systemd.automount"
+      "x-systemd.device-timeout=10"
       "compress=zstd"
     ];
   };

@@ -8,9 +8,11 @@
 let
   voxtype = inputs.voxtype.packages.${system};
   # shortcut: upstream 1.0.1 omits SQLite, remove once upstream adds it.
-  withSqlite = pkg: pkg.overrideAttrs (old: {
-    buildInputs = old.buildInputs ++ [ pkgs.sqlite ];
-  });
+  withSqlite =
+    pkg:
+    pkg.overrideAttrs (old: {
+      buildInputs = old.buildInputs ++ [ pkgs.sqlite ];
+    });
   vulkan = voxtype.vulkan.overrideAttrs {
     paths = [ (withSqlite voxtype.voxtype-vulkan-unwrapped) ];
   };
