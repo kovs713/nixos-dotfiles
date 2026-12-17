@@ -58,6 +58,7 @@ in
       hunspellDicts.en_US
       hunspell
       libreoffice
+      xournalpp
     ]
     # shell scripts from ./scripts, installed by name
     ++ (map (script: pkgs.writeShellScriptBin script (builtins.readFile "${../scripts}/${script}")) (
