@@ -4,6 +4,7 @@ let
 in
 {
   extraFiles = {
+    "colors/brutal-monochrome.lua".source = lua + "/brutal-monochrome.lua";
     "colors/monochrome.lua".source = lua + "/monochrome.lua";
     "lua/kovs/utils/detect.lua".source = lua + "/detect.lua";
 

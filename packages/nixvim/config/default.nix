@@ -12,22 +12,10 @@
 
   nixpkgs.source = nixpkgsSource;
 
-  package = pkgs.neovim-unwrapped.overrideAttrs (old: {
-    version = "0.12.6";
-    src = old.src.override {
-      tag = "v0.12.6";
-      hash = "sha256-lK1gbJyESMN3C/i8cyPFzzlJDYZHzEXugGhCwPVEbNk=";
-    };
-    # shortcut: pinned 0.12.6 tests expect old bundled markdown grammar, drop pin to re-enable
-    doCheck = false;
-    # nixpkgs wrapper expects the 0.13 desktop entry name
-    postInstall = (old.postInstall or "") + ''
-      ln -s nvim.desktop $out/share/applications/org.neovim.nvim.desktop
-    '';
-  });
+  package = pkgs.neovim-unwrapped;
 
   version.enableNixpkgsReleaseCheck = false;
-  colorscheme = "monochrome";
+  colorscheme = "brutal-monochrome";
 
   extraConfigLuaPost = ''
     local scheme = vim.env.NVIM_COLORSCHEME

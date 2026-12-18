@@ -3,8 +3,6 @@
   plugins = {
 
     # appearance
-    dressing.enable = true;
-
     render-markdown = {
       enable = true;
       settings = {
@@ -266,12 +264,6 @@
     };
 
     which-key.enable = true;
-    trouble.enable = true;
-    flash.enable = true;
-    toggleterm = {
-      enable = true;
-      settings.direction = "float";
-    };
 
     # syntax
     treesitter = {
@@ -412,13 +404,6 @@
     mini-indentscope.enable = true;
     mini-cursorword.enable = true;
     mini-statusline.enable = true;
-
-    cord = {
-      enable = true;
-
-      # nixpkgs has 2.2.7, latest is >=2.3.39
-      package = import ../cord.nix { inherit pkgs; };
-    };
 
     img-clip = {
       enable = true;
@@ -598,23 +583,12 @@
   extraPlugins =
     with pkgs.vimPlugins;
     [
-      vim-tpipeline
       snacks-nvim
       gruber-darker-nvim
       # black-metal-theme-neovim
     ]
 
     ++ [
-      (pkgs.vimUtils.buildVimPlugin {
-        pname = "nofrils";
-        version = "2020-09-08";
-        src = pkgs.fetchFromGitHub {
-          owner = "robertmeta";
-          repo = "nofrils";
-          rev = "bad6e490846e098866136ef20fff31e99f428bb9";
-          hash = "sha256-BVBX2sFyTTqqgUmP0o77SKP1xrraJvCqkF+73rs0fLk=";
-        };
-      })
       (pkgs.vimUtils.buildVimPlugin {
         pname = "auto-gnome-theme";
         version = "2025-12-02";
@@ -624,15 +598,27 @@
           hash = "sha256-4Dt8IHeMBE6nPCNjWJ/rOb9IeYDYPEGwRy4b0sP0Ec0=";
         };
       })
+      (pkgs.vimUtils.buildVimPlugin {
+        pname = "obs-nvim";
+        version = "2026-12-11";
+        src = pkgs.fetchgit {
+          url = "https://github.com/IlyasYOY/obs.nvim";
+          rev = "f8b3ab6348056fa47a112b41ad89fc7e962471bb";
+          hash = "sha256-iMDR3TX5imX9ga1T7LrRqBduc7MYj5Tg0Em/K7Wijoo=";
+        };
+      })
+      (pkgs.vimUtils.buildVimPlugin {
+        pname = "markdown-tools-nvim";
+        version = "2026-12-11";
+        src = pkgs.fetchgit {
+          url = "https://github.com/IlyasYOY/markdown-tools.nvim";
+          rev = "234b56d45fa5cdf18e6121f26c1b601cef05dc3c";
+          hash = "sha256-aR5r/rqK7eK142mClp+O1W7UXw8jd55XMiEHvWrPJGw=";
+        };
+      })
     ];
 
   keymaps = [
-    {
-      mode = "n";
-      key = "<leader>xx";
-      action = "<cmd>Trouble diagnostics toggle<CR>";
-      options.desc = "Diagnostics toggle";
-    }
     {
       mode = "n";
       key = "<leader>e";
@@ -650,15 +636,6 @@
       key = "<leader>ts";
       action = "<CMD>Screenkey toggle<CR>";
       options.desc = "Toggle Screenkey";
-    }
-    {
-      mode = [
-        "n"
-        "t"
-      ];
-      key = "<leader>tt";
-      action = "<cmd>ToggleTerm<CR>";
-      options.desc = "Toggle Terminal";
     }
     {
       mode = "n";
@@ -698,6 +675,84 @@
     }
     {
       mode = "n";
+      key = "<leader>nn";
+      action = "<cmd>ObsNvimFollowLink<cr>";
+      options.desc = "[N]ote follow link";
+    }
+    {
+      mode = "n";
+      key = "<leader>nN";
+      action = "<cmd>ObsNvimNewNote<cr>";
+      options.desc = "[N]ote new";
+    }
+    {
+      mode = "n";
+      key = "<leader>ny";
+      action = "<cmd>ObsNvimCopyObsidianLinkToNote<cr>";
+      options.desc = "[N]ote copy Obsidian link";
+    }
+    {
+      mode = "n";
+      key = "<leader>nY";
+      action = "<cmd>ObsNvimCopyWikiLinkToNote<cr>";
+      options.desc = "[N]ote copy wiki link";
+    }
+    {
+      mode = "n";
+      key = "<leader>no";
+      action = "<cmd>ObsNvimOpenInObsidian<cr>";
+      options.desc = "[N]ote open in Obsidian";
+    }
+    {
+      mode = "n";
+      key = "<leader>nd";
+      action = "<cmd>ObsNvimDailyNote<cr>";
+      options.desc = "[N]ote daily";
+    }
+    {
+      mode = "n";
+      key = "<leader>nw";
+      action = "<cmd>ObsNvimWeeklyNote<cr>";
+      options.desc = "[N]ote weekly";
+    }
+    {
+      mode = "n";
+      key = "<leader>nR";
+      action = "<cmd>ObsNvimRename<cr>";
+      options.desc = "[N]ote rename";
+    }
+    {
+      mode = "n";
+      key = "<leader>nT";
+      action = "<cmd>ObsNvimTemplate<cr>";
+      options.desc = "[N]ote template";
+    }
+    {
+      mode = "n";
+      key = "<leader>nM";
+      action = "<cmd>ObsNvimMove<cr>";
+      options.desc = "[N]ote move";
+    }
+    {
+      mode = "n";
+      key = "<leader>nb";
+      action = "<cmd>ObsNvimBacklinks<cr>";
+      options.desc = "[N]ote backlinks";
+    }
+    {
+      mode = "n";
+      key = "<leader>nt";
+      action = "<cmd>ObsNvimTags<cr>";
+      options.desc = "[N]ote tags";
+    }
+    {
+      mode = "n";
+      key = "<leader>ng";
+      action = "<cmd>ObsNvimTag<cr>";
+      options.desc = "[N]ote tag under cursor";
+    }
+    {
+      mode = "n";
       key = "<leader>f";
       action.__raw = ''
         function()
@@ -715,26 +770,6 @@
         end
       '';
       options.desc = "Lint Toggle";
-    }
-    {
-      mode = [
-        "n"
-        "x"
-        "o"
-      ];
-      key = "s";
-      action.__raw = "function() require('flash').jump() end";
-      options.desc = "Flash";
-    }
-    {
-      mode = [
-        "n"
-        "x"
-        "o"
-      ];
-      key = "S";
-      action.__raw = "function() require('flash').treesitter() end";
-      options.desc = "Flash Treesitter";
     }
     {
       mode = "n";

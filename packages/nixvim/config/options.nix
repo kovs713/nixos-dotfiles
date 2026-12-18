@@ -4,8 +4,6 @@
     maplocalleader = " ";
     deprecation_warnings = false;
     skip_ts_context_commentstring_module = true;
-
-    tpipeline_split = 0;
   };
 
   opts = {

@@ -24,6 +24,7 @@ in
       throne
 
       # gui utils
+      kdePackages.filelight
       photocraft
       pinta
       anki
