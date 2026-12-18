@@ -41,7 +41,8 @@
     GDK_BACKEND = "wayland";
   }
   // lib.optionalAttrs i3 {
-    NVIM_COLORSCHEME = "gruber-darker";
+    NVIM_COLORSCHEME = "nofrils-dark";
+    # NNVIM_COLORSCHEME = "gruber-darker";
     # NVIM_COLORSCHEME = "bathory";
   };
 

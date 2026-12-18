@@ -155,6 +155,12 @@
       action = "<CMD>normal! [c<CR>";
       options.desc = "Diff prev change";
     }
+    {
+      mode = "t";
+      key = "<C-;><C-n>";
+      action = "<C-\\><C-n>";
+      options.desc = "remap normal mode for term mode";
+    }
   ];
 
   extraConfigLua = builtins.readFile ../lua/kovs/keymaps.lua;

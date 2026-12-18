@@ -606,6 +606,16 @@
 
     ++ [
       (pkgs.vimUtils.buildVimPlugin {
+        pname = "nofrils";
+        version = "2020-09-08";
+        src = pkgs.fetchFromGitHub {
+          owner = "robertmeta";
+          repo = "nofrils";
+          rev = "bad6e490846e098866136ef20fff31e99f428bb9";
+          hash = "sha256-BVBX2sFyTTqqgUmP0o77SKP1xrraJvCqkF+73rs0fLk=";
+        };
+      })
+      (pkgs.vimUtils.buildVimPlugin {
         pname = "auto-gnome-theme";
         version = "2025-12-02";
         src = pkgs.fetchgit {
